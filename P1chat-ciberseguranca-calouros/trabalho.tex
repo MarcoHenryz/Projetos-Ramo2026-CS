@@ -451,7 +451,7 @@
 	
 	\section{Relatório do mês de Agosto e Setembro}
 	
-	Nesses dois meses a pesquisa do projeto se concentrou na biblioteca pygames, para criar umaa interface para o chat, e também para modularizar o código para melhorar sua organização e coesão.
+	Nesses dois meses a pesquisa do projeto se concentrou na biblioteca pygames, para criar uma interface para o chat, e também para modularizar o código para melhorar sua organização e coesão.
 	
 	As referências utilizadas para as pesquisas foram principalmente:
 	
@@ -862,53 +862,46 @@
 		
 		\subsection*{Demostração de como ficou a interface}
 		
-		\begin{itemize}
 			
-			
-			\item Tela inicial do chat:
 			
 			\begin{figure}[H]
-				
+				\caption{Tela inicial do Chat}
 				\centering
 				\includegraphics[width=0.75\textwidth]{imagens/Tela-1.png}
-			
-			\end{figure}
-			
-			\item Tela após entrar no chat:
-			
-			\begin{figure}[H]
 				
+			\end{figure}
+				
+			\begin{figure}[H]
+				\caption{Tela após entrar no chat}
 				\centering
 				\includegraphics[width=0.75\textwidth]{imagens/Tela-2.png}
 				
 				
 			\end{figure}
 			
-			\item Exemplo de mensagem enviada:
 			
 			\begin{figure}[H]
-				
+				\caption{Exemplo de mensagem enviada}
 				\centering
 				\includegraphics[width=0.75\textwidth]{imagens/Tela-3.png}
+				
 			
 			\end{figure}
 			
-			\item Exemplo de conversa e mensagem de saída do chat:
-			
+
 			\begin{figure}[H]
-				
+				\caption{Exemplo de conversa e mensagem de saída do chat}
 				\centering
 				\includegraphics[width=0.75\textwidth]{imagens/Tela-4.png}
 				
 				
 			\end{figure}
 			
-		\end{itemize}		
 		
 		
-		\cite{kaspersky_trojan}
+		%\cite{kaspersky_trojan}
 		
-		\cite{mdn_internet}
+		%\cite{mdn_internet}
 		
 	
 		
@@ -916,4 +909,223 @@
 		
 	\end{itemize}
 	
+
+\section{Relatório do mês de Outubro e Novembro(FINAL)}
+
+	Nesses últimos dois meses de trabalho intensos, nós nos concentramos em melhorar a experiência do usuario através de alterações pontuais, principalmente, em detalhes da interface. 
+	
+	O que foi feito sequencialmente, envolveu uma série de alterações como: a mudança do kit de cores temas, utilizando cores mais agradaveis aos olhos e padronizadas por sistemas atuais; automatização da quebra de linha ao escrever longas mensagens; a possibilidade da alteração do tamanho da tela de forma em que o sistema adapte seus componentes de acordo com a proporção desejada pelo usuário.
+	
+	Durante a otimização e a implementação de técnicas de \textit{Clean Code}, foi neessário somente a atualização de um modulo, sendo ele, o responsável pela UI (\textit{User Interface - Interface do Usuário}) do software. Segue e nova versão implementada do código:
+	
+	\begin{itemize}
+		
+	\item Nova versão da interface:
+	
+	
+	\begin{pycode}
+		import pygame
+		
+		FUNDO = (26, 27, 38)
+		TEXTO = (192, 202, 245)
+		SUAVE = (86, 95, 137)
+		DESTAQUE = (122, 162, 247)
+		CORES_NOMES = [
+		(122, 162, 247),
+		(187, 154, 247),
+		(158, 206, 106),
+		(224, 175, 104),
+		(247, 118, 142),
+		(125, 207, 255),
+		]
+		
+		LARGURA, ALTURA = 1000, 700
+		tela = None
+		fonte = None
+		relogio = None
+		altura_linha = 0
+		y_input = 0
+		
+		def inicializar_interface():
+		global tela, fonte, relogio, altura_linha, y_input
+		pygame.init()
+		tela = pygame.display.set_mode((LARGURA, ALTURA))
+		pygame.display.set_caption("WhatsApp 2.0 :D")
+		relogio = pygame.time.Clock()
+		
+		fonte = pygame.font.SysFont("consolas", 24)
+		altura_linha = fonte.get_linesize()
+		y_input = ALTURA - altura_linha - 20
+		
+		def desenhar_centralizado(texto, cor, y):
+		linhas = quebrar_texto(texto, LARGURA - 20)
+		for i, linha in enumerate(linhas):
+		surf = fonte.render(linha, True, cor)
+		x = (LARGURA - surf.get_width()) // 2
+		tela.blit(surf, (x, y + i * altura_linha))
+		return len(linhas)
+		
+		def desenhar_tela_nickname(nickname):
+		tela.fill(FUNDO)
+		
+		y = ALTURA // 2 - 3 * altura_linha
+		
+		desenhar_centralizado("Whatsapp 2.0", DESTAQUE, y)
+		y += 2 * altura_linha
+		
+		desenhar_centralizado("Digite seu nickname:", TEXTO, y)
+		y += altura_linha
+		
+		x_input = max(10, (LARGURA - fonte.size("Digite seu nickname:")[0]) // 2)
+		linhas_input = quebrar_texto(f"> {nickname}", LARGURA - x_input - 10, "> ")
+		for i, linha in enumerate(linhas_input):
+		tela.blit(fonte.render(linha, True, TEXTO), (x_input, y + i * altura_linha))
+		y += len(linhas_input) * altura_linha + altura_linha
+		
+		desenhar_centralizado("Pressione ENTER para continuar", SUAVE, y)
+		
+		pygame.display.flip()
+		
+		def quebrar_texto(texto, largura_max, prefixo=""):
+		corpo = texto[len(prefixo):]
+		linhas = []
+		atual = prefixo
+		sem_palavra = True
+		vazias = 0
+		for palavra in corpo.split(" "):
+		if palavra == "":
+		vazias += 1
+		continue
+		espacos = " " * (vazias + (0 if sem_palavra else 1))
+		vazias = 0
+		candidato = atual + espacos + palavra
+		if fonte.size(candidato)[0] <= largura_max:
+		atual = candidato
+		elif not sem_palavra and fonte.size(palavra)[0] <= largura_max:
+		linhas.append(atual)
+		atual = palavra
+		else:
+		atual += espacos
+		for c in palavra:
+		if fonte.size(atual + c)[0] <= largura_max:
+		atual += c
+		else:
+		linhas.append(atual)
+		atual = c
+		sem_palavra = False
+		atual += " " * (vazias if not sem_palavra else max(vazias - 1, 0))
+		linhas.append(atual)
+		return linhas
+		
+		def cor_do_nome(nome):
+		return CORES_NOMES[sum(ord(c) for c in nome) % len(CORES_NOMES)]
+		
+		def preparar_mensagem(msg, largura_max):
+		if ": " in msg:
+		prefixo = msg.split(": ", 1)[0] + ": "
+		else:
+		prefixo = ""
+		return quebrar_texto(msg, largura_max, prefixo), len(prefixo)
+		
+		def desenhar_mensagem(msg, y, largura_max):
+		linhas, prefixo = preparar_mensagem(msg, largura_max)
+		if prefixo:
+		nome = msg.split(": ", 1)[0]
+		cor_nome, cor_texto = cor_do_nome(nome), TEXTO
+		else:
+		cor_nome, cor_texto = SUAVE, SUAVE
+		for i, linha in enumerate(linhas):
+		x = 10
+		yy = y + i * altura_linha
+		if i == 0 and prefixo:
+		n = min(prefixo, len(linha))
+		parte_nome = fonte.render(linha[:n], True, cor_nome)
+		tela.blit(parte_nome, (x, yy))
+		x += parte_nome.get_width()
+		linha = linha[n:]
+		if linha:
+		tela.blit(fonte.render(linha, True, cor_texto), (x, yy))
+		return len(linhas)
+		
+		def desenhar_tela_chat(lista_mensagens, texto_digitado):
+		tela.fill(FUNDO)
+		largura_max = LARGURA - 20
+		
+		linhas_input = quebrar_texto(f"> {texto_digitado}", largura_max, "> ")
+		y_topo_input = ALTURA - 20 - len(linhas_input) * altura_linha
+		for i, linha in enumerate(linhas_input):
+		yy = y_topo_input + i * altura_linha
+		if i == 0:
+		prompt = fonte.render("> ", True, DESTAQUE)
+		tela.blit(prompt, (10, yy))
+		tela.blit(fonte.render(linha[2:], True, TEXTO), (10 + prompt.get_width(), yy))
+		else:
+		tela.blit(fonte.render(linha, True, TEXTO), (10, yy))
+		
+		pygame.draw.line(tela, SUAVE, (10, y_topo_input - 6), (LARGURA - 10, y_topo_input - 6), 1)
+		
+		y_atual = y_topo_input - 12
+		for msg in reversed(lista_mensagens):
+		n_linhas = len(preparar_mensagem(msg, largura_max)[0])
+		y_atual -= n_linhas * altura_linha
+		desenhar_mensagem(msg, y_atual, largura_max)
+		if y_atual < 0:
+		break
+		
+		pygame.display.flip()
+		
+		def controlar_fps(fps=60):
+		relogio.tick(fps)
+		
+		def encerrar_interface():
+		pygame.quit()
+	\end{pycode}	
+	
+	\item Agora, algumas imagens de como ficou a nova interface, mostrando todas as alterações, de cores, quebra de linha, e centralização independente do tamanho da tela.
+
+		\begin{figure}[H]
+		\caption{Exemplo da nova tela de início do chat}
+		\centering
+		\includegraphics[width=0.75\textwidth]{imagens/Tela-5.png}
+		\end{figure}
+		
+		\begin{figure}[H]
+		\caption{Exemplo de quebra de linha antes de enviar a mensagem}
+		\centering
+		\includegraphics[width=0.75\textwidth]{imagens/Tela-6.png}
+		\end{figure}
+		
+		\begin{figure}[H]
+		\caption{Exemplo de quebra de linha depois de enviar a mensagem}
+		\centering
+		\includegraphics[width=0.75\textwidth]{imagens/Tela-7.png}
+		\end{figure}
+		
+		\begin{figure}[H]
+		\caption{Exemplo das cores diferentes de cada usuário}
+		\centering
+		\includegraphics[width=0.75\textwidth]{imagens/Tela-8.png}
+		\end{figure}
+
+	\end{itemize}
+	
+	
+	
+	
+\section{Considerações Finais}
+
+	O que pode ser dito sobre esse projeto é que ele amadureceu junto com seus membros. No começo do ano, eramos apenas calouros inexperientes querendo conhecer mais sobre os campos da computação, e o que de fato aconteceu foi que o IEEE fomentou nossa curisosiade e abriu portas para valorização dos nossos interesses.
+	
+	Introdutoriamente, começamos com pesquisas de interesse, e por afinidade nos reunimos em torno de temas como criptografia e cybersegurança. As pesquisas iniciais apenas serviam para nós descobrimos como funciona a comunicação via internet, com portas de ip, migração de dados e como funcionam os principais tipos de vírus. Após um ou dois meses de preparação, foi dada largada para a confecção de um chat TCP, onde nele, nós aplicamos parte de nosso conhecimento adquirido em comunicação via wifi.
+	
+	Sendo assim, em uma versão mais inicial, apresentamos nosso chat na feira de profissoes da UEL. No quesito da funcionalidade, essa versão já é muito similar a atual, porém ela ainda deixava a desejar na interface, no caso ele não tinha, as mensagens entre computadores eram mostradas pelo terminal de onde o código era rodado.
+	
+	Já no segundo semestre, por ele ser mais puxado, o projeto acabou por ter seu ritmo de progresso diminuido, porém, foi sim feita uma interface e a modularização do código para nosso chat. Essa interface, foi programada em pygames, teve uma versão mais inicial, com cores e aparencências que não agradavam a todos. Por conta disso, uma versão final, a atual versão do código, foi produzida, com visual mais bonito e agradavél aos olhos com quebra de linhas e centralização das informações independente do tamanho da tela.
+	
+	
+	Em suma, esse foi nosso projeto, que apesar de simples, nos ajudou muito a aprender e melhorarmos nossas práticas de estudo, além de expandir nosso conhecimento e aumentar nossa capacidade de resolver problemas e lidar com situações adversas. Por fim, gostaria de agradecer a todos os membros, a diretoria e a todos que nos apoiaram e acreditaram na nossa ideia.
+	
+	Obrigado pela atenção.
+	
+	Membros: Daniel Paludetto, Marcos Roberto, Rodrigo Yukio, Enzo Camilo, Diogo Otávio e Gabriel Henrique.
 
