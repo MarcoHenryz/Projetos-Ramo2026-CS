@@ -1,0 +1,263 @@
+
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+
+\documentclass[a4paper,12pt]{article}		
+\usepackage[brazilian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{avant}
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titling}
+\usepackage{wrapfig}
+\usepackage{indentfirst}
+\usepackage[left=2cm, right=2cm, top=1cm, bottom=2cm, includeheadfoot, headheight=2cm]{geometry}
+\usepackage{makeidx}   
+\usepackage{wallpaper}      							% índice remissivo
+
+\usepackage{listingsutf8}
+\usepackage{caption}
+
+% Definindo cores personalizadas para o código
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% Configuração do estilo do código
+\renewcommand{\lstlistingname}{C\'odigo} % Muda "Listing" para "Código"
+\lstset{
+    language=C++,                          
+    backgroundcolor=\color{backcolour},   % Cor de fundo
+    commentstyle=\color{codegreen},       % Cor dos comentários
+    keywordstyle=\color{magenta},         % Cor das palavras-chave (void, int, if)
+    numberstyle=\tiny\color{codegray},    % Estilo dos números das linhas
+    stringstyle=\color{codepurple},       % Cor do texto entre aspas
+    basicstyle=\ttfamily\small,           % Fonte monoespaçada para o código
+    breakatwhitespace=false,              
+    breaklines=true,                      % Quebra a linha automaticamente se o código for longo
+    captionpos=b,                         % Legenda na parte inferior
+    keepspaces=true,                      % Mantém os espaços/indentação
+    numbers=left,                         % Coloca os números das linhas na esquerda
+    numbersep=5pt,                        
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    inputencoding=utf8/latin1
+}
+
+\makeatletter
+\makeatother
+
+\usepackage[
+    colorlinks=true,       
+    linkcolor=black,       
+    urlcolor=magenta]
+{hyperref}
+
+
+ 
+\usepackage{fancyhdr}                              		% Para uso de cabeçalhos e rodapés
+\setlength{\headheight}{70pt}
+\definecolor{light-gray}{gray}{0.30}					% Definição de cor em escala de cinza por porcentagem
+\definecolor{azulpetroleo}{RGB}{64,128,128}
+\definecolor{laranja}{RGB}{255,127,0}
+\definecolor{verde-uel}{RGB}{0,119,1}
+
+\fancypagestyle{RAMOIEEE}{		                        
+% Estilo do Tema para cabeçalhos e rodapés - Nome do tema
+\renewcommand{\headrulewidth}{2pt} 						
+% Estilo do Tema para cabeçalhos e rodapés - Espessura da linha no cabeçalho
+\renewcommand{\footrulewidth}{2pt} 						
+% Estilo do Tema para cabeçalhos e rodapés - Espessura da linha no rodapé
+\renewcommand{\headrule}{{\color{black}          		
+% Muda as regras da linha no cabeçalho
+\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}}		
+\renewcommand{\footrule}{{\color{black}					
+% Muda as regras da linha no rodapé
+\vskip-\footruleskip\vskip-\footrulewidth																	
+\hrule width\headwidth height\footrulewidth\vskip\footruleskip}}}
+
+
+\begin{document}
+
+%% => -------------------------------------------------Configurações do Papel Timbrado
+
+\pagestyle{RAMOIEEE}	 													
+% Habilita o uso de cabeçalhos e rodapés no tema configurado
+\lhead{\includegraphics[height = 2cm]{../figs_template/ieeelogo1pb.jpg}\vspace{0.3cm}}		
+% Coloca uma figura no cabeçalho à esquerda (left)
+\chead{{\LARGE \bf Ramo Estudantil IEEE - UEL}\vspace{1.0cm}} 				
+% Coloca um texto no centro (center) cabeçalho
+\rhead{\includegraphics[height = 2cm]{../figs_template/logouel.jpg}\vspace{0.3cm}}
+\fancyfoot{} 																
+% Limpa o rodapé. É para garantir que não terá nada no rodapé.
+\cfoot{{\small Contato do Ramo: sb.uel@ieee.org }\\{\small Institute of Electrical and Electronics Engineers - IEEE}\\{\small Universidade Estadual de Londrina - UEL $\bullet$ Paraná - Brasil}
+} 
+% Coloca um texto no centro (center) do rodapé						
+
+%% => -------------------------------------------------Fim das Configurações do Papel Timbrado
+
+%% => -------------------------------------------------Início do texto
+
+\begin{titlepage} 
+\thispagestyle{RAMOIEEE}
+
+\begin{center}
+ 
+    \vspace{30pt}
+        
+	\fbox{\textbf{Gestão}} \\
+            \vspace{5pt}
+            \textbf{Presidente:} Marco Antônio C. Henry \\
+            \textbf{Vice-Presidente:} Nicolas Oliveira \\
+            \textbf{Líder do Projeto:} Ashley de Farias Bonassoli \\
+            
+
+    \vspace{15pt}
+
+    \fbox{\textbf{Relatório final}} \\
+    \vspace{5pt}
+            
+            \large{\textbf{Alimentador de Rua Inteligente}} \\
+
+    \vspace{66pt}
+
+
+    \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../figs/IEEE-CS_LogoTM-orange.png}
+    \end{figure}
+
+\end{center}
+
+\vspace{80pt}
+
+\begin{flushright}
+    \fbox{\textbf{Redação}} \\
+    \vspace{5pt}
+    Ashley de Farias Bonassoli
+    
+\end{flushright}
+
+\end{titlepage}
+
+\newpage
+
+\title{Relatório Final}
+\date{}
+\author{}
+\maketitle
+\vspace{-1.4cm}
+
+\subsection*{Introdução}
+O projeto \textbf{Alimentador de Rua Inteligente} propunha um alimentador automático para animais de rua, capaz de detectar a aproximação de um animal, despejar uma porção de alimento e sinalizar cada etapa por LED e som. Este documento encerra o acompanhamento do projeto e registra o que foi construído, como o protótipo funciona e o que foi aprendido.
+
+\textbf{Situação final:} o trabalho se concentrou no protótipo de validação da lógica, descrito a seguir.
+
+\subsection*{Resultado alcançado: protótipo de validação}
+O protótipo, montado em um Arduino Uno, reproduz o ciclo completo de funcionamento do alimentador em escala de bancada:
+\begin{itemize}
+    \item um sensor ultrassônico HC-SR04 mede continuamente a distância até o objeto mais próximo;
+    \item um LED RGB (simulado por três LEDs vermelho, verde e azul) indica o estado do sistema;
+    \item um buzzer passivo toca uma melodia ao detectar o animal;
+    \item um micro servo SG90 gira 180\textdegree{} para simular o alimento sendo despejado.
+\end{itemize}
+
+\subsubsection*{Estados de operação}
+O sistema percorre os estados abaixo, cada um identificado por uma cor:
+\begin{center}
+\begin{tabular}{lll}
+\textbf{Estado} & \textbf{Cor do LED} & \textbf{O que acontece} \\ \hline
+Aguardando & Azul (pulsante) & Mede a distância repetidamente \\
+Detectado & Amarelo & Objeto a até 30\,cm; toca a melodia \\
+Alimentando & Verde & Servo vai a 180\textdegree{} por 2,4\,s e retorna a 0\textdegree \\
+Comendo & Roxo & Aguarda 2\,s e depois a retirada do objeto \\
+Alerta (inicialização) & Laranja & Objeto próximo ao ligar; exige retirada \\
+\end{tabular}
+\end{center}
+
+\subsubsection*{Lógica do programa}
+O código foi organizado em módulos (PlatformIO, framework Arduino), cada um responsável por um componente:
+\begin{itemize}
+    \item \textbf{main.cpp}: configura os pinos, anexa o servo (pino 10), inicia a serial a 9600\,bps e chama a verificação inicial; no \textit{loop}, executa a verificação de proximidade a cada 100\,ms.
+    \item \textbf{sensor.hpp}: dispara o pulso no pino \textit{Trig}, mede o tempo do eco com \texttt{pulseIn} e converte em distância ($d = t \cdot 0{,}0343/2$ cm). Contém a rotina de alimentação e a verificação de proximidade.
+    \item \textbf{led.hpp}: define as cores de cada estado e o efeito de pulsação por PWM. A pulsação usa o máximo divisor comum (MDC) dos canais RGB para variar os três canais proporcionalmente, preservando a cor.
+    \item \textbf{buzzer.hpp} e \textbf{notas.hpp}: tabela de frequências das notas e função que toca melodias descritas como pares nota/duração (três melodias no catálogo).
+\end{itemize}
+
+Dois detalhes de projeto merecem registro:
+\begin{itemize}
+    \item \textbf{Histerese:} o sistema só reativa quando o objeto se afasta além de $30 + 0{,}4$\,cm (constante \texttt{EPSILON}), e a variável \texttt{fora} impede que o animal parado na frente do sensor acione várias porções seguidas.
+    \item \textbf{Verificação inicial:} se houver objeto próximo na partida, o LED fica laranja e a inicialização só termina quando ele é retirado.
+\end{itemize}
+
+\subsection*{Circuito}
+O Arduino Uno, conectado ao computador por cabo USB A/B, alimenta o servo SG90 e o sensor HC-SR04. As conexões utilizadas são:
+\begin{center}
+\begin{tabular}{ll}
+\textbf{Componente} & \textbf{Pino do Arduino} \\ \hline
+Sensor HC-SR04, \textit{Trig} / \textit{Echo} & 8 / 7 \\
+Buzzer passivo & 4 \\
+LED vermelho / verde / azul (PWM) & 11 / 6 / 5 \\
+Servo SG90 (sinal) & 10 \\
+\end{tabular}
+\end{center}
+Cada LED é ligado em série com um resistor e todos os componentes compartilham o GND. O único sinal de entrada é o pino \textit{Echo}. Os LEDs devem estar em pinos PWM (marcados com $\sim$), e a biblioteca Servo desabilita o PWM nos pinos 9 e 10, o que foi respeitado.
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{../figs/esquema.png}
+        \caption* {Visão esquemática do circuito}
+\end{figure}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{../figs/prototipo-foto.png}
+        \caption* {Foto do protótipo: servo voltando à posição de repouso quando o programa muda de estado (roxo $=$ comendo)}
+\end{figure}
+
+\subsection*{Trechos de destaque do código}
+
+\subsubsection*{Melodias como dados}
+Cada melodia é apenas um vetor de pares \textit{nota, duração}: a duração é o divisor da semibreve (4 = semínima, 8 = colcheia) e o sinal negativo indica nota pontuada. Assim, criar uma nova melodia exige só escrever o vetor e uma linha no catálogo; a função \texttt{tocaMelodia} cuida do resto. A macro \texttt{TAMANHO\_MELODIA} calcula o número de notas sozinha, e a pausa é a nota de frequência 0. Como o catálogo recebe apenas um número, o resto do programa toca um som com uma linha, como em \texttt{tocaMelodia(1);}.
+\lstinputlisting[title={Defini\c{c}\~{a}o das melodias e cat\'{a}logo (buzzer.hpp)}]{../codes/trecho-melodias.cpp}
+
+\newpage
+\subsubsection*{Pulsação do LED sem alterar a cor}
+Para o brilho variar sem mudar o tom, os três canais precisam crescer juntos. A função divide cada canal pelo MDC (máximo divisor comum) dos três e usa o resultado como passo; a intensidade, de 0 até o MDC, multiplica esses passos e, no topo, reproduz exatamente a cor original. Por exemplo, o azul de espera $\{60, 120, 240\}$ tem MDC 60, resultando nos passos $\{1, 2, 4\}$.
+\lstinputlisting[title={C\'{a}lculo do brilho por MDC (led.hpp)}]{../codes/trecho-pulsa.cpp}
+
+\subsubsection*{Ativação única com histerese}
+A variável \texttt{fora} só é verdadeira depois que o sensor viu a área livre, e a rotina só roda nessa condição. Depois de alimentar, o programa fica preso no laço até o objeto se afastar além do limite mais a tolerância \texttt{EPSILON}, evitando que um animal parado na frente do sensor receba várias porções.
+\lstinputlisting[title={Verifica\c{c}\~{a}o de proximidade (sensor.hpp)}]{../codes/trecho-proximidade.cpp}
+
+\subsection*{Aprendizados}
+\begin{itemize}
+    \item Organização de um projeto embarcado em módulos com PlatformIO, em vez de um único arquivo.
+    \item Uso de PWM para gerar efeitos analógicos de brilho em pinos digitais.
+    \item Funcionamento e medição de distância com sensor ultrassônico, incluindo a necessidade de tolerância (histerese) para evitar acionamentos repetidos.
+    \item Geração de som com \texttt{tone()} e controle de servo com a biblioteca Servo, e as restrições de temporizadores que ambos impõem aos pinos PWM.
+\end{itemize}
+
+\subsection*{Limitações do protótipo e pontos de atenção}
+\begin{itemize}
+    \item O sensor detecta \textbf{qualquer} objeto a menos de 30\,cm, não apenas animais; a lógica ``animal detectado'' é uma simplificação.
+    \item O programa usa \texttt{delay()} e \texttt{pulseIn()} sem tempo limite, de modo que o Arduino fica bloqueado durante a melodia, o giro do servo e eventuais leituras sem eco.
+    \item A porção é definida apenas pelo tempo do servo; não há medição real da quantidade de alimento.
+    \item Como \texttt{tone()} usa o \textit{Timer2} do Uno, que também controla o PWM dos pinos 3 e 11, é possível que o LED vermelho (pino 11) não varie o brilho enquanto a melodia toca. Isso não foi investigado.
+    \item O servo foi alimentado diretamente pelo 5\,V do Arduino via USB, o que serve para testes, mas não para um motor sob carga.
+\end{itemize}
+
+\subsection*{Referências}
+\begin{itemize}
+    \item \href{https://docs.arduino.cc/}{Documentação do Arduino}
+    \item \href{https://www.youtube.com/watch?v=B_Ysdv1xRbA&t=8s}{PWM}
+    \item \href{https://github.com/robsoncouto/arduino-songs}{Melodias}
+    \item Repositório do projeto: \href{https://github.com/Ashylll/ieee-alimentador.git}{ieee-alimentador}
+\end{itemize}
+
+\end{document}
