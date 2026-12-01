@@ -89,7 +89,6 @@ class Notificacao(models.Model):
 \subsubsection{Frontend}
 Com o backend à frente do cronograma, a meta para o próximo mês é que a equipe de frontend desenvolva as telas e componentes visuais para acompanhar o que já foi estruturado no servidor, priorizando o controle de frequência e a visualização do calendário acadêmico.
 
-\end{document}
 
 \section{Metas e Atividades Realizadas de Agosto e Setembro}
 
@@ -115,3 +114,27 @@ Com o backend à frente do cronograma, a meta para o próximo mês é que a equi
     \item \textbf{Detalhamento da Disciplina (\texttt{DisciplinaDetalheScreen.js}):} Construção da interface acionada ao tocar no cartão da matéria. A tela apresenta um cabeçalho colorido dinamicamente, seção de Faltas, seção de Avaliações listando os pesos e notas, e a área de Anotações contendo a listagem de registros e o formulário de adição.
     \item \textbf{Ajustes de Navegação:} Atualização do arquivo \texttt{TabNavigator.js} para renderizar nativamente a \texttt{DisciplinasScreen} no lugar do placeholder, além do registro da rota \texttt{DisciplinaDetalhe} no escopo do \texttt{AppNavigator.js}.
 \end{itemize}
+
+
+
+
+\section{Atividades Realizadas em Outubro e Novembro}
+As metas desses meses eram finalizar o backend ...
+\subsubsection{Backend}
+\begin{itemize}
+    \item \textbf{Autenticação e Painel Admin:} Configuração das rotas de autenticação por token, registro dos models no Django Admin e ajustes para que login e cadastro ignorem token antigo no cabeçalho e validem usuário, e-mail e senha sem sobrescrever contas existentes.
+    \item \textbf{Banco de Dados e Migrações:} Django gerencia e cria todas as tabelas via migrations, vinculação de Semestre ao usuário com apenas um semestre ativo por usuário e exclusões em cascata para evitar erro ao remover registros relacionados.
+    \item \textbf{Isolamento por Usuário e Validações:} Filtragem das rotas e chaves estrangeiras FKs pelo usuário logado, além de retorno de erro para filtros inválidos e aceitação de URLs com ou sem barra final.
+    \item \textbf{CRUDs e Novos Endpoints:} Implementação dos CRUDs de semestre, disciplina e falta, incluindo \texttt{/api/faltas/resumo/} integrado ao dashboard, e criação das rotas para \texttt{/api/avaliacoes/}, \texttt{/api/tarefas/} e \texttt{/api/anotacoes/}.
+    
+    \item \textbf{Média Ponderada:} Cálculo de média ponderada em \texttt{/api/disciplinas/}.
+\end{itemize}
+
+\subsubsection{Frontend}
+\begin{itemize}
+    \item \textbf{Tela de Calendário (\texttt{CalendarioScreen.js})}: agregação de compromissos por data a partir das avaliações e prazos de tarefas, com ordenação cronológica e filtros por tipo.
+    \item \textbf{Tela de Tarefas (\texttt{TarefaScreen.js}):} lista de tarefas com adição rápida, filtro por status, alternância de conclusão (\texttt{concluida}) e exclusão de itens.
+\end{itemize}
+
+
+\end{document}
