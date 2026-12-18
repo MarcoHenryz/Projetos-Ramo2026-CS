@@ -7,3 +7,17 @@ main-texto.fls
 main-texto.out         
 main-texto.synctex.gz
 main-texto.blg
+
+# Arquivos temporários do LaTeX (qualquer pasta)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.listing
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
