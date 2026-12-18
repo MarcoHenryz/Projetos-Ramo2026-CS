@@ -1,58 +1,335 @@
-\section{Metas do Mês de Abril}
-As atividades planejadas e executadas durante o mês de abril foram:
+\section{Glossário}
+\label{sec:glossario}
+
+Antes de contar o que foi feito, vale explicar alguns termos que aparecem ao longo do relatório.
+
+\begin{description}
+	\item[Flutter] Framework (conjunto de ferramentas prontas) criado pelo Google para construir aplicativos. Com um único código é possível gerar aplicativos para Android, iOS, Web e computador, o que economiza tempo, já que não é preciso escrever um aplicativo diferente para cada sistema.
+	\item[Dart] Linguagem de programação usada pelo Flutter. Todo o código do aplicativo é escrito em Dart.
+	\item[Widget] No Flutter, tudo o que aparece na tela é um \emph{widget}: um botão, um texto, uma lista, uma tela inteira. As telas são montadas encaixando widgets uns dentro dos outros, como peças de montar. Essa forma de construir a interface, em que se descreve \emph{como a tela deve ficar} em vez de \emph{passo a passo como desenhá-la}, é chamada de \emph{declarativa}.
+	\item[SDK] Sigla de \emph{Software Development Kit}: o pacote de ferramentas que precisa ser instalado no computador para desenvolver com uma tecnologia. Para este projeto foi instalado o SDK do Flutter, que já inclui o Dart.
+	\item[pubspec.yaml e pubspec.lock] Arquivos do projeto Flutter que listam as bibliotecas externas usadas (as \emph{dependências}). O \texttt{pubspec.yaml} diz quais bibliotecas o projeto usa, e o \texttt{pubspec.lock} registra a versão exata de cada uma, garantindo que todos os membros usem as mesmas versões.
+	\item[Git e GitHub] O Git é uma ferramenta que guarda o histórico de alterações do código, permitindo voltar versões e juntar o trabalho de várias pessoas. O GitHub é um site que hospeda esses projetos na internet. Os comandos básicos usados pela equipe foram: \texttt{pull} (baixar as alterações dos colegas), \texttt{commit} (registrar uma alteração no histórico) e \texttt{push} (enviar as alterações para o GitHub).
+	\item[Figma] Ferramenta on-line de design, usada para desenhar como cada tela do aplicativo deveria ficar antes de programá-la.
+	\item[Pomodoro] Técnica de estudo que divide o tempo em blocos de foco (normalmente 25 minutos) intercalados com pequenas pausas.
+	\item[MVP] Sigla de \emph{Minimum Viable Product} (Produto Mínimo Viável): a primeira versão de um produto, só com as funções essenciais, para que ele possa ser testado e apresentado.
+	\item[JSON] Formato de texto simples para guardar dados de forma organizada. O aplicativo usa arquivos JSON para salvar as tarefas e outras informações no próprio celular.
+	\item[Firebase] Plataforma do Google que oferece, entre outros serviços, um banco de dados na nuvem. Foi considerada para guardar os dados dos usuários on-line, mas não chegou a ser usada (ver Seção~\ref{sec:situacao}).
+	\item[APK] Formato de arquivo usado para instalar aplicativos no Android. Gerar um APK permite instalar o aplicativo em um celular sem publicá-lo na loja.
+\end{description}
+
+
+\section{Abril: primeiros passos}
+\label{sec:abril}
+
+O primeiro mês foi dedicado a preparar a equipe e as ferramentas. As metas eram:
 
 \begin{enumerate}
-    \item Compreender o funcionamento do framework Flutter;
-    \item Configurar o ambiente de desenvolvimento local;
-    \item Criar contas no GitHub e capacitar a equipe em comandos básicos de Git.
+	\item entender o funcionamento do Flutter;
+	\item configurar o ambiente de desenvolvimento no computador de cada membro;
+	\item criar contas no GitHub e aprender os comandos básicos de Git.
 \end{enumerate}
 
-\subsection{Funcionamento do Flutter}
-A equipe realizou pesquisas sobre a arquitetura e a aplicabilidade do Flutter. Os resultados estão sintetizados abaixo:
+\subsection{Estudo do Flutter}
 
-O Flutter é um framework de código aberto criado pelo Google, amplamente utilizado no mercado por sua versatilidade. Seu principal diferencial é o desenvolvimento **multiplataforma**, permitindo a criação de aplicativos para Android, iOS, Web e Desktop utilizando um único código-base. Isso torna o ciclo de desenvolvimento mais ágil, eficiente e economicamente viável.
+A equipe pesquisou o que é o Flutter e por que ele seria uma boa escolha para o projeto. As principais conclusões foram:
 
-No que tange à interface do usuário (UI), o Flutter utiliza uma abordagem declarativa onde a interface é construída inteiramente através de \textbf{Widgets}. Widgets são componentes estruturais e visuais pré-definidos e altamente personalizáveis. O objetivo do projeto é garantir que a interface seja interativa, intuitiva e acessível, proporcionando uma experiência de uso dinâmica.
+\begin{itemize}
+	\item ele é gratuito, de código aberto e muito usado no mercado;
+	\item com um único código é possível gerar o aplicativo para Android, iOS, Web e computador;
+	\item a interface é construída com \emph{widgets} (ver glossário), que já vêm prontos e podem ser personalizados, o que facilita criar telas bonitas e interativas.
+\end{itemize}
 
-\subsection{Configuração do Ambiente de Desenvolvimento}
-Foi realizada a instalação local do SDK do Flutter e da linguagem Dart. Para garantir a paridade entre os ambientes de desenvolvimento de todos os membros, as versões das dependências foram gerenciadas e travadas no arquivo \texttt{pubspec.yaml} e no \texttt{pubspec.lock}. Uma reunião técnica será agendada para padronizar o ambiente nas máquinas de todos os colaboradores.
+\subsection{Configuração do ambiente de desenvolvimento}
 
-\subsection{GitHub e Controle de Versão}
-Todos os membros do projeto já possuem contas ativas no GitHub. A próxima etapa consiste no treinamento da equipe quanto ao fluxo de trabalho com Git, utilizando exemplos práticos dentro do repositório oficial do projeto para fixação dos comandos de sincronização.
-Consegui dar uma passada geral no básico de GitHub para o pessoal do grupo (\texttt{pull}, \texttt{commit}, \texttt{push}).
-Em pouco tempo teremos a capacitação de GitHub do ramo, assim, essa etapa será 100\% completa.
+Cada membro instalou no seu computador o SDK do Flutter (que já inclui o Dart). Para evitar o problema de ``no meu computador funciona'', as versões das bibliotecas usadas foram fixadas nos arquivos \texttt{pubspec.yaml} e \texttt{pubspec.lock}. Assim, ao rodar o comando \texttt{flutter pub get} (Figura~\ref{fig:pubget}), todos baixam exatamente as mesmas versões. Também foi prevista uma reunião para conferir e padronizar a instalação nas máquinas de todos.
 
-\section{Metas do Mês de Maio}
-As atividades planejadas para este período focam na transição do conhecimento teórico para a implementação prática das funcionalidades core do aplicativo:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{terminal-flutter-pub-get.png}
+	\caption{Comando \texttt{flutter pub get}, que baixa as bibliotecas listadas no \texttt{pubspec.yaml}.}
+	\label{fig:pubget}
+\end{figure}
+
+\subsection{GitHub e controle de versão}
+
+Todos os membros criaram suas contas no GitHub. Arthur Romanha apresentou ao grupo os comandos básicos do Git (\texttt{pull}, \texttt{commit} e \texttt{push}), e a ideia era praticá-los dentro do próprio repositório do projeto. Esse aprendizado seria complementado pela capacitação de Git e GitHub oferecida pelo Ramo.
+
+
+\section{Maio: Dart, protótipos e divisão de tarefas}
+\label{sec:maio}
+
+Em maio, a equipe passou do estudo teórico para a preparação do aplicativo em si. As metas eram:
 
 \begin{enumerate}
-    \item Domínio dos fundamentos da linguagem Dart;
-    \item Desenvolvimento de interfaces (telas) básicas em Flutter;
-    \item Implementação das funcionalidades primárias do ecossistema do aplicativo;
-    \item Estruturação e divisão técnica de tarefas entre os membros.
+	\item aprender os fundamentos da linguagem Dart;
+	\item começar a desenvolver as telas em Flutter;
+	\item definir as funcionalidades principais do aplicativo;
+	\item dividir o trabalho entre os membros.
 \end{enumerate}
 
 \subsection{Fundamentos de Dart}
-No curso disponilibilizado pelo veterano, existe um módulo totalmente focado em Dart, assim, conseguimos assimilar o conteúdo, e concluir essa meta
 
-\subsection{Desenvolvimento de Telas em Flutter}
-Realizamos uma reunião entre nós para começar o desenvolvimento, Porém a equipe enfrentou dificuldades, por isso, fizemos uma reunião com um veterano experiente em Flutter. Ele nos deu uma boa direção, nos ajudando a pensar melhor nas funcionalidades, e disponibilizando um curso Produzido por ele mesmo.
+Ao tentar começar o desenvolvimento das telas, a equipe teve dificuldades, porque ainda não dominava a linguagem. Por isso foi feita uma reunião com um veterano do Ramo com experiência em Flutter. Ele ajudou o grupo a pensar melhor nas funcionalidades do aplicativo e disponibilizou um curso produzido por ele mesmo, que tem um módulo inteiro dedicado ao Dart. Além desse curso, a equipe usou o tutorial oficial da linguagem~\cite{dart_tutorial} (Figura~\ref{fig:tutorial}).
 
-\subsection{Desenvolvimento de Funcionalidades e Repositório}
-O repositório oficial no GitHub foi configurado e todos os colaboradores foram devidamente integrados como contribuidores. A estrutura base do projeto \textit{skills\_up} foi estabelecida, com o foco de desenvolvimento voltado para a apresentação na \textbf{Feira das Profissões}. As funcionalidades prioritárias definidas são:
-\begin{itemize}
-    \item \textbf{Lista de Tarefas (To-do list):} Gerenciamento dinâmico de atividades;
-    \item \textbf{Temporizador (Pomodoro):} Ferramenta para gestão de tempo e foco;
-    \item \textbf{Calendário:} Organização e visualização de prazos e eventos.
-\end{itemize}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{tutorial-dart.png}
+	\caption{Tutorial oficial de Dart usado para começar a aprender a linguagem.}
+	\label{fig:tutorial}
+\end{figure}
 
-\subsection{Divisão de Tarefas}
-Para otimizar o fluxo de trabalho e garantir a entrega de um Produto Mínimo Viável (MVP) de alta qualidade, a equipe foi segmentada em frentes de trabalho específicas, conforme a tabela abaixo:
+Para praticar, foi escrito um pequeno programa de exemplo (Figura~\ref{fig:codigodart}) que reúne os conceitos básicos da linguagem:
 
 \begin{itemize}
-    \item \textbf{Design de Interfaces:} Arthur Vilela e Jefferson Noriyuki;
-    \item \textbf{Módulo To-do List:} Rafael Teixeira e Lucas Che Kai;
-    \item \textbf{Módulo Timer (Pomodoro):} Marcello Buccelli e Miguel de Souza;
-    \item \textbf{Módulo Calendário:} Arthur Romanha e Bruno de Lima.
+	\item \texttt{var} --- cria uma variável e deixa o Dart descobrir o tipo sozinho;
+	\item \texttt{final} --- cria uma variável cujo valor não pode mais ser alterado depois de definido;
+	\item \texttt{if}/\texttt{else} e \texttt{for} --- condições e repetições, como em outras linguagens;
+	\item funções --- por exemplo, \texttt{somar(10, 20)}, que devolve a soma de dois números;
+	\item \texttt{List} --- uma lista de valores, como \texttt{['Maçã', 'Banana', 'Laranja']}, à qual se podem adicionar itens com \texttt{add};
+	\item \texttt{Map} --- uma coleção de pares ``chave: valor'', como os dados de um usuário (\texttt{'nome': 'Ana'}, \texttt{'idade': 25});
+	\item classes e objetos --- por exemplo, um objeto \texttt{Carro('Toyota', 'Corolla', 2022)} com um método \texttt{exibirDetalhes()};
+	\item \texttt{\$variavel} --- forma de colocar o valor de uma variável dentro de um texto.
 \end{itemize}
 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\textwidth]{exemplo-codigo-dart.png}
+	\caption{Programa de exemplo usado para praticar os fundamentos de Dart.}
+	\label{fig:codigodart}
+\end{figure}
+
+\subsection{Repositório e funcionalidades do aplicativo}
+
+Foi criado o repositório do projeto no GitHub, chamado \texttt{skills\_up}, e todos os membros foram adicionados como colaboradores (Figura~\ref{fig:repo}). As pastas \texttt{android}, \texttt{ios}, \texttt{web}, \texttt{linux}, \texttt{macos} e \texttt{windows} são geradas automaticamente pelo Flutter, uma para cada sistema; o código do aplicativo em si fica na pasta \texttt{lib}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{repositorio-github.png}
+	\caption{Repositório \texttt{skills\_up} no GitHub.}
+	\label{fig:repo}
+\end{figure}
+
+O objetivo de curto prazo passou a ser ter algo para mostrar na \textbf{Feira das Profissões} da UEL. Para isso, foram escolhidas as funcionalidades prioritárias:
+
+\begin{itemize}
+	\item \textbf{Lista de tarefas (To-Do):} criar, concluir e apagar tarefas;
+	\item \textbf{Pomodoro:} cronômetro para controlar o tempo de estudo e de descanso;
+	\item \textbf{Calendário (Agenda):} visualizar prazos e eventos.
+\end{itemize}
+
+\subsection{Protótipo das telas no Figma}
+
+Antes de programar, as telas foram desenhadas no Figma (Figura~\ref{fig:figma}). Isso serviu para a equipe concordar sobre a aparência do aplicativo e para que cada dupla soubesse o que deveria construir. Os números que aparecem nas telas são apenas exemplos.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[t]{0.31\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figma-inicio.png}
+		\caption{Início: resumo do dia e tarefas pendentes.}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.31\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figma-todo.png}
+		\caption{To-Do: tarefas com matéria e data, filtradas em todas, pendentes e concluídas.}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.31\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figma-agenda.png}
+		\caption{Agenda: calendário do mês e eventos do dia selecionado.}
+	\end{subfigure}
+
+	\vspace{0.5cm}
+
+	\begin{subfigure}[t]{0.31\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figma-pomodoro.png}
+		\caption{Pomodoro: cronômetro de foco e meta semanal de horas.}
+	\end{subfigure}
+	\hspace{0.05\textwidth}
+	\begin{subfigure}[t]{0.31\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figma-perfil.png}
+		\caption{Perfil: dados do usuário e estatísticas gerais.}
+	\end{subfigure}
+	\caption{Protótipo das telas do aplicativo feito no Figma.}
+	\label{fig:figma}
+\end{figure}
+
+\subsection{Divisão de tarefas}
+\label{sec:divisao}
+
+Para conseguir entregar uma primeira versão funcional (o MVP) a tempo, a equipe foi dividida em frentes de trabalho, cada uma responsável por uma parte do aplicativo:
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{ll}
+		\toprule
+		\textbf{Frente de trabalho} & \textbf{Responsáveis} \\
+		\midrule
+		Design das telas & Arthur Vilela e Jefferson Noriyuki \\
+		Lista de tarefas (To-Do) & Rafael Teixeira e Lucas Che Kai \\
+		Pomodoro (Timer) & Miguel de Souza \\
+		Calendário (Agenda) & Arthur Romanha e Bruno de Lima \\
+		\bottomrule
+	\end{tabular}
+	\caption{Divisão de tarefas entre os membros.}
+	\label{tab:divisao}
+\end{table}
+
+
+\section{Julho a setembro: primeiras telas e Feira das Profissões}
+\label{sec:julset}
+
+As metas desse período eram:
+
+\begin{enumerate}
+	\item programar as telas de To-Do e de Pomodoro;
+	\item preparar a apresentação para a Feira das Profissões;
+	\item começar a estudar o Firebase e bancos de dados.
+\end{enumerate}
+
+\subsection{Telas de To-Do e Pomodoro}
+
+As telas de To-Do e de Pomodoro foram programadas em Flutter (Figura~\ref{fig:telas1}).
+
+\begin{itemize}
+	\item \textbf{To-Do:} o usuário digita a tarefa no campo do topo e toca no botão ``+'' para adicioná-la. Cada tarefa pode receber uma data (botão ``Adicionar data''), ser marcada como concluída pela caixinha à esquerda ou apagada pelo ícone de lixeira.
+	\item \textbf{Pomodoro:} mostra o cronômetro com os botões ``Pausar'' e ``Resetar''. Pelo ícone de engrenagem o usuário configura a duração dos períodos de estudo e de descanso; quando o tempo acaba, o aplicativo troca automaticamente de um para o outro. Logo abaixo, um quadro ``Como funciona?'' explica o uso da técnica.
+\end{itemize}
+
+Como os estudos sobre banco de dados ainda não tinham começado, os dados passaram a ser salvos em arquivos \textbf{JSON} no próprio celular. Isso significa que as tarefas continuam lá ao fechar e abrir o aplicativo, mas ficam apenas naquele aparelho.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[t]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{app-todo.png}
+		\caption{Tela de To-Do.}
+	\end{subfigure}
+	\hspace{0.05\textwidth}
+	\begin{subfigure}[t]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{app-pomodoro.png}
+		\caption{Tela de Pomodoro.}
+	\end{subfigure}
+	\caption{Telas de To-Do e Pomodoro já programadas em Flutter.}
+	\label{fig:telas1}
+\end{figure}
+
+\subsection{Feira das Profissões}
+
+Em julho, o projeto foi apresentado na Feira das Profissões da UEL. Foram mostrados o protótipo feito no Figma e uma versão de demonstração do aplicativo, com as telas que já estavam funcionando.
+
+\subsection{Firebase e banco de dados}
+
+Essa meta não chegou a ser iniciada no período. Ela foi adiada para os meses seguintes e, no fim, ficou como trabalho futuro (ver Seção~\ref{sec:situacao}).
+
+
+\section{Outubro e novembro: versão final}
+\label{sec:final}
+
+Na reta final, as metas eram:
+
+\begin{enumerate}
+	\item tocar um som quando o tempo do Pomodoro terminar;
+	\item programar a tela inicial;
+	\item programar a tela de perfil, com estatísticas do usuário;
+	\item preparar uma versão do aplicativo para a apresentação final.
+\end{enumerate}
+
+\subsection{Tela inicial e tela de perfil}
+
+As duas telas foram concluídas (Figura~\ref{fig:telas2}). Os números aparecem zerados porque as capturas foram feitas com o aplicativo recém-instalado.
+
+\begin{itemize}
+	\item \textbf{Tela inicial (``Resumo de Hoje''):} mostra quantas tarefas existem para o dia, a sequência de dias seguidos de estudo, as horas estudadas no dia e nos últimos 7 dias, e a lista de tarefas pendentes, com o atalho ``Ver todas'' para a tela de To-Do.
+	\item \textbf{Tela de perfil:} mostra o nome do usuário (que pode ser editado pelo ícone de lápis) e as estatísticas gerais: tarefas completas, horas de estudo, dias de sequência e tarefas pendentes. Na parte de configurações há a opção de modo escuro.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[t]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{app-inicio.jpg}
+		\caption{Tela inicial.}
+	\end{subfigure}
+	\hspace{0.05\textwidth}
+	\begin{subfigure}[t]{0.4\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{app-perfil.jpg}
+		\caption{Tela de perfil.}
+	\end{subfigure}
+	\caption{Tela inicial e tela de perfil na versão final do aplicativo.}
+	\label{fig:telas2}
+\end{figure}
+
+\subsection{Som no fim do Pomodoro}
+
+A ideia era tocar um aviso sonoro quando o tempo de estudo ou de descanso terminasse. A funcionalidade foi iniciada, mas apresentou um erro na reprodução do áudio que não foi corrigido até o fim do projeto.
+
+\subsection{Apresentação final}
+
+Para a demonstração de projetos do Ramo, foi gerado um arquivo \textbf{APK} de teste, que permite instalar o aplicativo diretamente em um celular Android e apresentá-lo funcionando.
+
+
+\section{Situação final do aplicativo}
+\label{sec:situacao}
+
+A Tabela~\ref{tab:situacao} resume o estado de cada parte do aplicativo ao fim do projeto.
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{lll}
+		\toprule
+		\textbf{Parte} & \textbf{Situação} & \textbf{Observação} \\
+		\midrule
+		Tela inicial & Concluída & Resumo do dia e tarefas pendentes \\
+		Lista de tarefas (To-Do) & Concluída & Criar, datar, concluir e apagar tarefas \\
+		Agenda (calendário) & Concluída & Integrada à lista de tarefas \\
+		Pomodoro & Concluído & Sem o aviso sonoro \\
+		Perfil e estatísticas & Concluído & \\
+		Som no fim do Pomodoro & Pendente & Erro na reprodução do áudio \\
+		Banco de dados on-line & Pendente & Dados salvos só no celular (JSON) \\
+		\bottomrule
+	\end{tabular}
+	\caption{Estado de cada parte do aplicativo ao fim do projeto.}
+	\label{tab:situacao}
+\end{table}
+
+\subsection{Sugestões para quem continuar o projeto}
+
+\begin{itemize}
+	\item \textbf{Corrigir o som do Pomodoro:} é a pendência mais simples e melhora bastante a experiência de uso.
+	\item \textbf{Adicionar um banco de dados on-line (por exemplo, Firebase):} hoje os dados ficam só no celular. Com um banco na nuvem, o usuário poderia criar uma conta, acessar os dados em outro aparelho e não perder nada ao trocar de celular.
+	\item \textbf{Publicar o aplicativo:} com as pendências resolvidas, o próximo passo natural seria publicá-lo na loja de aplicativos.
+\end{itemize}
+
+
+\section{Como rodar o projeto}
+\label{sec:executar}
+
+Para quem for continuar o desenvolvimento, estes são os passos básicos para rodar o aplicativo em um computador (a documentação oficial do Flutter~\cite{flutter_docs} explica a instalação em detalhes):
+
+\begin{enumerate}
+	\item instalar o SDK do Flutter e conferir a instalação com \texttt{flutter doctor};
+	\item baixar o código do repositório \texttt{skills\_up} com \texttt{git clone};
+	\item dentro da pasta do projeto, rodar \texttt{flutter pub get} para baixar as bibliotecas;
+	\item com um celular conectado ou um emulador aberto, rodar \texttt{flutter run} para abrir o aplicativo;
+	\item para gerar o arquivo de instalação para Android, rodar \texttt{flutter build apk}.
+\end{enumerate}
+
+
+\section{Considerações finais}
+\label{sec:conclusao}
+
+O projeto começou com um grupo de calouros que ainda não conhecia Flutter, Dart nem Git, e terminou com um aplicativo funcional, instalável no celular e apresentado em dois eventos: a Feira das Profissões e a demonstração de projetos do Ramo.
+
+Ao longo do caminho, a equipe aprendeu não só as tecnologias, mas também a trabalhar em grupo: dividir tarefas, desenhar antes de programar, juntar o código de várias pessoas pelo GitHub e pedir ajuda quando necessário, como na reunião com o veterano que destravou o início do desenvolvimento.
+
+Ficaram pendentes o aviso sonoro do Pomodoro e o banco de dados on-line, que são bons pontos de partida para quem quiser continuar o Skills Up.
+
+Agradecemos aos veteranos e à diretoria do Ramo Estudantil IEEE UEL pelo apoio durante todo o projeto.
