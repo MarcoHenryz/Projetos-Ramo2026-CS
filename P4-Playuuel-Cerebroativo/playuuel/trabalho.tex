@@ -1,252 +1,274 @@
-\clearpage
+\section{Glossário}
+\label{sec:glossario}
 
-\subsection{Desenvolvimento do Jogo Duelo de Reflexo}
+\begin{description}
+    \item[HTML] Linguagem que define a \emph{estrutura} de uma página: quais elementos existem (títulos, botões, imagens, caixas) e em que ordem. É o ``esqueleto'' da página.
+    \item[CSS] Linguagem que define a \emph{aparência}: cores, tamanhos, posições, fontes e animações. É a ``roupa'' da página.
+    \item[JavaScript (JS)] Linguagem de programação que roda no navegador e dá \emph{comportamento} à página: reage a cliques e teclas, guarda o estado do jogo e decide quem venceu.
+    \item[DOM] Sigla de \emph{Document Object Model}: a representação da página que o JavaScript enxerga e pode modificar. ``Manipular o DOM'' significa, por exemplo, mudar um texto, esconder uma carta ou trocar uma cor enquanto o jogo roda.
+    \item[Evento] Algo que acontece na página e que o JavaScript pode ``escutar'', como um clique do mouse (\texttt{click}) ou uma tecla pressionada (\texttt{keydown}). A função que responde a um evento é chamada de \emph{event listener}.
+    \item[Navegador] Programa usado para abrir sites (Chrome, Firefox, Edge). É ele que lê o HTML, aplica o CSS e executa o JavaScript.
+    \item[Git e GitHub] O Git guarda o histórico de alterações do código; o GitHub é o site onde esse histórico fica hospedado e compartilhado com a equipe.
+\end{description}
 
-O jogo Duelo de Reflexo foi desenvolvido utilizando HTML, CSS e JavaScript
-e permite a participação simultânea de dois jogadores. O objetivo consiste em
-pressionar a tecla correspondente ao jogador o mais rapidamente possível após
-a exibição do sinal de início da rodada.
+\section{Cronologia}
+\label{sec:cronologia}
 
-Antes de cada rodada, o sistema aguarda um intervalo de tempo aleatório. Caso
-um jogador pressione sua tecla antes do sinal, a jogada é considerada inválida
-e o participante é penalizado por ter quebrado as regras. Após o início válido,
-o programa registra o tempo de reação e determina o dano causado ao adversário.
+\begin{table}[H]
+\centering
+\begin{tabular}{p{3.5cm}p{11cm}}
+\toprule
+\textbf{Período} & \textbf{O que foi feito} \\
+\midrule
+Abril e maio & Estudo de HTML, CSS e JavaScript; criação da página inicial do site; desenvolvimento do Duelo de Reflexo; início do Jogo da Memória. \\
+Junho e início de julho & Conclusão do Jogo da Memória e desenvolvimento do Jogo da Velha, do Pedra-Papel-Tesoura e da Forca. Integração de todos os jogos à página inicial. \\
+\bottomrule
+\end{tabular}
+\caption{Quando cada parte do projeto foi feita.}
+\end{table}
 
-A estrutura HTML foi utilizada para organizar os elementos da interface,
-incluindo o cenário da luta, os personagens, as barras de vida, as mensagens
-de orientação e os controles da partida.
+Com o site concluído no primeiro semestre, parte da equipe iniciou em setembro um novo projeto, o Cérebro Ativo, registrado em relatório próprio.
 
-\begin{figure}[h]
+\section{Como os jogos são organizados}
+\label{sec:estrutura}
+
+Todos os jogos seguem a mesma divisão em três arquivos, um para cada linguagem. Entender essa divisão uma vez ajuda a ler o código de qualquer jogo:
+\begin{itemize}
+    \item \textbf{HTML:} define os elementos da tela (tabuleiro, cartas, botões, placar, mensagens);
+    \item \textbf{CSS:} define a aparência desses elementos e as animações;
+    \item \textbf{JavaScript:} guarda o estado da partida (de quem é a vez, quais cartas estão abertas, quantos erros houve), escuta os cliques e teclas do jogador, aplica as regras e atualiza a tela.
+\end{itemize}
+
+Nas seções seguintes, cada jogo é apresentado nessa ordem: primeiro como se joga, depois um trecho de cada um dos três arquivos e, por fim, uma imagem do jogo funcionando.
+
+\section{Página inicial}
+\label{sec:portal}
+
+A página inicial reúne os cinco jogos em cartões ilustrados (Figura~\ref{fig:portal}). Clicar em um cartão abre o jogo correspondente. Ela foi feita com HTML e CSS e define a identidade visual do site, com fontes em estilo de \emph{videogame} antigo e o tema de macacos e bananas, que se repete em todos os jogos.
+
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{imgs/HtmlReflexo.png}
-    \caption{Estrutura HTML utilizada no jogo Duelo de Reflexo.}
+    \includegraphics[width=0.75\textwidth]{InterfaceSite.png}
+    \caption{Página inicial do Play UUel com os cinco jogos.}
+    \label{fig:portal}
+\end{figure}
+
+\section{Duelo de Reflexo}
+\label{sec:reflexo}
+
+\textbf{Como se joga:} dois jogadores dividem o mesmo teclado, cada um com a sua tecla. Depois de um intervalo de tempo aleatório, aparece o sinal de início; quem apertar a sua tecla primeiro ataca o adversário. Quem apertar \emph{antes} do sinal ``queima a largada'' e é penalizado. Quanto mais rápida a reação, maior o dano. Vence quem zerar a barra de vida do oponente.
+
+\textbf{Estrutura (HTML):} organiza o ringue, os dois lutadores, as barras de vida, as mensagens de orientação e os botões de controle (Figura~\ref{fig:html-reflexo}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{HtmlReflexo.png}
+    \caption{Estrutura HTML do Duelo de Reflexo.}
     \label{fig:html-reflexo}
 \end{figure}
 
-A estilização visual foi implementada utilizando CSS, responsável pelo
-posicionamento dos personagens, organização das barras de vida, composição
-do cenário e aplicação dos efeitos visuais apresentados durante os ataques.
+\textbf{Aparência (CSS):} posiciona os lutadores e as barras de vida, monta o cenário e aplica os efeitos visuais dos ataques (Figura~\ref{fig:css-reflexo}).
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{imgs/ReflexoCss1.png}
-    \caption{Trecho da estilização CSS utilizada no jogo Duelo de Reflexo.}
+    \includegraphics[width=0.55\textwidth]{ReflexoCss1.png}
+    \caption{Trecho do CSS do Duelo de Reflexo.}
     \label{fig:css-reflexo}
 \end{figure}
 
-A lógica da aplicação foi implementada em JavaScript. O programa controla
-o intervalo aleatório entre as rodadas, identifica o jogador que pressionou
-a tecla primeiro, calcula o tempo de reação e determina o dano causado.
+\textbf{Lógica (JavaScript):} sorteia o intervalo antes do sinal, identifica quem apertou primeiro, mede o tempo de reação e calcula o dano a partir dele. Também atualiza as barras de vida, encerra a partida e mostra o vencedor (Figura~\ref{fig:js-reflexo}).
 
-O dano aplicado varia de acordo com a velocidade da resposta. Tempos menores
-resultam em ataques mais fortes, enquanto respostas mais lentas causam uma
-quantidade menor de dano. O código também atualiza as barras de vida,
-controla o encerramento da partida e exibe o jogador vencedor.
-
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{imgs/ReflexoJs1.png}
-    \caption{Trecho da implementação em JavaScript do jogo Duelo de Reflexo.}
+    \includegraphics[width=0.55\textwidth]{ReflexoJs1.png}
+    \caption{Trecho do JavaScript do Duelo de Reflexo.}
     \label{fig:js-reflexo}
 \end{figure}
 
-A Figura \ref{fig:jogo-reflexo} apresenta a tela do jogo após o encerramento
-de uma partida.
-
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{imgs/jogoReflexo.png}
-    \caption{Tela do jogo Duelo de Reflexo em funcionamento.}
-    \label{fig:jogo-reflexo}
+    \includegraphics[width=0.8\textwidth]{JogoReflexo.png}
+    \caption{Duelo de Reflexo ao final de uma partida.}
 \end{figure}
 
-\clearpage
+\section{Jogo da Memória}
+\label{sec:memoria}
 
-\subsection{Desenvolvimento do Jogo da Memória}
+\textbf{Como se joga:} as cartas começam viradas para baixo e embaralhadas. A cada jogada o jogador vira duas; se forem iguais, ficam abertas; se forem diferentes, voltam a ser viradas. O objetivo é encontrar todos os pares.
 
-O jogo da memória foi desenvolvido utilizando HTML, CSS e JavaScript. O
-objetivo do jogador é encontrar todos os pares de cartas com imagens
-correspondentes. Para isso, duas cartas podem ser reveladas a cada jogada.
+\textbf{Estrutura (HTML):} cria o tabuleiro e cada carta, que tem duas faces: a frente, com a imagem, e o verso, mostrado enquanto a carta está fechada (Figura~\ref{fig:html-memoria}).
 
-A estrutura HTML foi utilizada para criar o tabuleiro e organizar
-individualmente as cartas. Cada carta possui uma face frontal, contendo uma
-imagem, e uma face traseira, exibida enquanto a carta ainda não foi selecionada.
-
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{imgs/memoriaHtml.png}
-    \caption{Estrutura HTML utilizada na construção do jogo da memória.}
+    \includegraphics[width=0.65\textwidth]{memoriaHtml.png}
+    \caption{Estrutura HTML do Jogo da Memória.}
     \label{fig:html-memoria}
 \end{figure}
 
-A estilização foi realizada utilizando CSS. Foram definidos o posicionamento
-das cartas, as dimensões do tabuleiro, a aparência das faces e o efeito de
-rotação utilizado para representar visualmente a abertura e o fechamento de
-cada carta.
+\textbf{Aparência (CSS):} define o tamanho do tabuleiro, a posição e a aparência das cartas e a animação de giro que ``vira'' a carta (Figura~\ref{fig:css-memoria}).
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.70\textwidth]{imgs/memoriaCss.png}
-    \caption{Trecho da estilização CSS utilizada no jogo da memória.}
+    \includegraphics[width=0.65\textwidth]{memoriaCss.png}
+    \caption{Trecho do CSS do Jogo da Memória.}
     \label{fig:css-memoria}
 \end{figure}
 
-A lógica da partida foi implementada em JavaScript por meio da manipulação do
-DOM e do tratamento de eventos de clique. Quando a primeira carta é
-selecionada, ela é armazenada temporariamente. Após a seleção da segunda
-carta, o programa compara os identificadores associados às duas imagens.
+\textbf{Lógica (JavaScript):} ao clicar na primeira carta, o programa a guarda; ao clicar na segunda, compara as duas. Se formarem um par, elas deixam de responder a cliques e ficam abertas. Se não, o tabuleiro é bloqueado por um instante e as duas cartas são fechadas de novo; esse bloqueio impede que o jogador clique em outras cartas durante a animação. As cartas são embaralhadas no início de cada partida (Figura~\ref{fig:js-memoria}).
 
-Quando as cartas formam um par, seus eventos de clique são removidos e elas
-permanecem abertas. Caso sejam diferentes, o tabuleiro é temporariamente
-bloqueado e as cartas são fechadas novamente após um pequeno intervalo de
-tempo. Esse bloqueio impede que outras cartas sejam selecionadas durante a
-animação.
-
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{imgs/memoriaJs.png}
-    \caption{Trecho da implementação em JavaScript do jogo da memória.}
+    \includegraphics[width=0.65\textwidth]{memoriaJs.png}
+    \caption{Trecho do JavaScript do Jogo da Memória.}
     \label{fig:js-memoria}
 \end{figure}
 
-As cartas são embaralhadas automaticamente no início da partida, alterando
-sua posição no tabuleiro. A Figura \ref{fig:jogo-memoria} apresenta o resultado
-visual do jogo em execução.
-
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.80\textwidth]{imgs/jogoMemoria.png}
-    \caption{Tela do jogo da memória em funcionamento.}
-    \label{fig:jogo-memoria}
+    \includegraphics[width=0.6\textwidth]{jogoMemoria.png}
+    \caption{Jogo da Memória em funcionamento.}
 \end{figure}
 
-\clearpage
+\section{Jogo da Velha}
+\label{sec:velha}
 
-\subsection{Desenvolvimento do Jogo da Velha}
+\textbf{Como se joga:} dois jogadores se alternam marcando casas em um tabuleiro 3x3 (aqui, com bananas e macacos no lugar de X e O). Vence quem completar uma linha, coluna ou diagonal. Há dois modos: \emph{2 jogadores} e \emph{contra o computador}, e um placar que acumula vitórias e empates entre as partidas.
 
-O jogo da velha foi desenvolvido utilizando HTML, CSS e JavaScript, oferecendo dois modos de jogo: jogador contra jogador e jogador contra computador. O objetivo foi implementar uma versão digital do jogo clássico, com controle automático das jogadas, identificação das condições de vitória e contabilização do placar entre as partidas.
+\textbf{Estrutura (HTML):} organiza o tabuleiro, o placar e os botões de modo de jogo e de nova partida.
 
-A estrutura HTML foi utilizada para organizar o tabuleiro, os painéis de pontuação e os botões responsáveis pelo controle do jogo.
-
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{imgs/velhaHtml.png}
-    \caption{Estrutura HTML utilizada na construção do jogo da velha.}
+    \includegraphics[width=0.85\textwidth]{velhaHtml.png}
+    \caption{Estrutura HTML do Jogo da Velha.}
 \end{figure}
 
-A estilização foi desenvolvida utilizando CSS, sendo responsável pela organização do tabuleiro, escolha das cores, efeitos visuais e adaptação dos elementos gráficos ao tema do projeto.
+\textbf{Aparência (CSS):} desenha o tabuleiro, define as cores e os efeitos visuais no tema do site.
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.70\textwidth]{imgs/velhaCss.png}
-    \caption{Trecho da estilização CSS utilizada no jogo da velha.}
+    \includegraphics[width=0.85\textwidth]{velhaCss.png}
+    \caption{Trecho do CSS do Jogo da Velha.}
 \end{figure}
 
-Toda a lógica da partida foi implementada em JavaScript. Foram desenvolvidas funções para controle das jogadas, alternância entre os jogadores, verificação automática das combinações vencedoras, detecção de empate, atualização do placar e reinicialização das partidas.
+\textbf{Lógica (JavaScript):} controla de quem é a vez, registra as jogadas, verifica após cada jogada se alguma das oito combinações vencedoras foi formada, detecta empate quando o tabuleiro enche, atualiza o placar e reinicia a partida. No modo contra o computador, o programa escolhe automaticamente a jogada do adversário.
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{imgs/velhaJs.png}
-    \caption{Trecho da implementação em JavaScript do jogo da velha.}
+    \includegraphics[width=0.85\textwidth]{velhaJs.png}
+    \caption{Trecho do JavaScript do Jogo da Velha.}
 \end{figure}
 
-A Figura abaixo apresenta o resultado final do jogo em funcionamento.
-
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.55\textwidth]{imgs/jogoVelha.png}
-    \caption{Tela do jogo da velha em execução.}
+    \includegraphics[width=0.5\textwidth]{jogoVelha.png}
+    \caption{Jogo da Velha em funcionamento.}
 \end{figure}
 
-\clearpage
+\section{Pedra, Papel e Tesoura}
+\label{sec:ppt}
 
-\subsection{Desenvolvimento do Jogo Pedra, Papel e Tesoura}
+\textbf{Como se joga:} dois jogadores escolhem, um de cada vez e sem ver a escolha do outro, entre pedra, papel e tesoura. Depois que os dois confirmam, o jogo revela as escolhas e mostra quem venceu: pedra ganha de tesoura, tesoura ganha de papel e papel ganha de pedra.
 
-O jogo Pedra, Papel e Tesoura foi desenvolvido utilizando HTML, CSS e JavaScript e permite partidas entre dois jogadores. Durante cada rodada, ambos realizam suas escolhas de forma independente e, após a confirmação das jogadas, o sistema compara automaticamente as opções selecionadas para determinar o vencedor.
+\textbf{Estrutura (HTML):} organiza as telas de escolha de cada jogador, a área de resultado e o botão de reiniciar.
 
-A estrutura HTML foi utilizada para organizar as telas de escolha dos jogadores, área de exibição do resultado e controles de reinicialização da partida.
-
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{imgs/pptHtml.png}
-    \caption{Estrutura HTML utilizada no jogo Pedra, Papel e Tesoura.}
+    \includegraphics[width=0.65\textwidth]{pptHtml.png}
+    \caption{Estrutura HTML do Pedra, Papel e Tesoura.}
 \end{figure}
 
-A estilização visual foi desenvolvida utilizando CSS, sendo responsável pelos efeitos de transição entre as telas, animações das cartas de escolha e organização dos elementos gráficos presentes na interface.
+\textbf{Aparência (CSS):} cuida das transições entre as telas, das animações das cartas de escolha e da organização dos elementos.
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.70\textwidth]{imgs/pptCss.png}
-    \caption{Trecho da estilização CSS utilizada no jogo Pedra, Papel e Tesoura.}
+    \includegraphics[width=0.65\textwidth]{pptCss.png}
+    \caption{Trecho do CSS do Pedra, Papel e Tesoura.}
 \end{figure}
 
-A lógica do jogo foi implementada em JavaScript, contemplando o gerenciamento dos turnos, armazenamento das escolhas dos jogadores, comparação das jogadas segundo as regras tradicionais do jogo e exibição automática do vencedor de cada rodada.
+\textbf{Lógica (JavaScript):} controla os turnos, guarda a escolha de cada jogador sem mostrá-la ao outro, compara as duas escolhas segundo as regras e exibe o vencedor da rodada.
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{imgs/pptJs.png}
-    \caption{Trecho da implementação em JavaScript do jogo Pedra, Papel e Tesoura.}
+    \includegraphics[width=0.65\textwidth]{pptJs.png}
+    \caption{Trecho do JavaScript do Pedra, Papel e Tesoura.}
 \end{figure}
 
-A Figura abaixo apresenta uma partida em execução.
-
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{imgs/jogoPPT.png}
-    \caption{Tela do jogo Pedra, Papel e Tesoura em funcionamento.}
+    \includegraphics[width=0.65\textwidth]{jogoPPT.png}
+    \caption{Pedra, Papel e Tesoura em funcionamento.}
 \end{figure}
 
-\clearpage
+\section{Forca}
+\label{sec:forca}
 
-\subsection{Desenvolvimento do Jogo da Forca}
+\textbf{Como se joga:} o jogador tenta descobrir uma palavra escolhendo uma letra por vez. Cada letra errada avança o desenho da forca; se o desenho se completar, o jogador perde. Há uma dica sobre a palavra, e é possível tentar adivinhar a palavra inteira de uma vez. Existem dois modos: \emph{1 jogador}, em que a palavra é sorteada de uma lista interna do jogo, e \emph{2 jogadores}, em que um participante digita a palavra para o outro adivinhar.
 
-O jogo da forca foi desenvolvido utilizando HTML, CSS e JavaScript, oferecendo os modos de um e dois jogadores. No modo individual, as palavras são selecionadas automaticamente a partir de um banco de dados interno, enquanto no modo para dois jogadores um participante informa a palavra que deverá ser descoberta pelo adversário.
+\textbf{Estrutura (HTML):} organiza a área da palavra, o teclado virtual, o campo para tentar a palavra inteira, a dica e os botões de controle.
 
-A estrutura HTML organiza os elementos da interface, incluindo área de exibição da palavra, teclado virtual, campo para tentativa de resposta, painel de dicas e botões de controle da partida.
-
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{imgs/forcaHtml.png}
-    \caption{Estrutura HTML utilizada no jogo da forca.}
+    \includegraphics[width=0.65\textwidth]{forcaHtml.png}
+    \caption{Estrutura HTML da Forca.}
 \end{figure}
 
-A aparência visual foi desenvolvida utilizando CSS, sendo responsável pela disposição dos elementos na tela, efeitos de destaque para as letras selecionadas, animações e identidade visual baseada no tema do projeto.
+\textbf{Aparência (CSS):} posiciona os elementos, destaca as letras já usadas (certas e erradas) e aplica as animações e a identidade visual.
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.70\textwidth]{imgs/forcaCss.png}
-    \caption{Trecho da estilização CSS utilizada no jogo da forca.}
+    \includegraphics[width=0.65\textwidth]{forcaCss.png}
+    \caption{Trecho do CSS da Forca.}
 \end{figure}
 
-Toda a lógica da aplicação foi implementada em JavaScript. Entre as funcionalidades desenvolvidas destacam-se o gerenciamento do banco de palavras, validação das letras escolhidas, atualização dinâmica da palavra exibida, controle do número de erros, sistema de dicas, verificação das condições de vitória ou derrota e reinicialização automática das partidas.
+\textbf{Lógica (JavaScript):} sorteia ou recebe a palavra, valida cada letra escolhida, revela as letras certas na palavra, conta os erros, mostra a dica, verifica vitória ou derrota e reinicia a partida.
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{imgs/forcaJs.png}
-    \caption{Trecho da implementação em JavaScript do jogo da forca.}
+    \includegraphics[width=0.65\textwidth]{forcaJs.png}
+    \caption{Trecho do JavaScript da Forca.}
 \end{figure}
 
-A Figura abaixo apresenta o resultado final do jogo em funcionamento.
-
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.65\textwidth]{imgs/jogoForca.png}
-    \caption{Tela do jogo da forca em execução.}
+    \includegraphics[width=0.6\textwidth]{jogoForca.png}
+    \caption{Forca em funcionamento.}
 \end{figure}
 
-\clearpage
+\section{Resultados}
+\label{sec:resultados}
 
-\section{Resultados Obtidos}
+O projeto atingiu seu objetivo principal: os participantes, que começaram sem experiência em desenvolvimento web, entregaram uma plataforma com cinco jogos funcionais, padronizados visualmente e reunidos em uma página inicial.
 
-Ao término do projeto foi desenvolvida uma plataforma denominada \textit{Play UEL}, composta por cinco jogos digitais implementados integralmente utilizando HTML, CSS e JavaScript. Todos os jogos foram integrados em uma interface única, permitindo ao usuário navegar facilmente entre as diferentes atividades propostas.
+Cada jogo exigiu resolver um problema diferente, o que fez o grupo praticar vários conceitos:
+\begin{itemize}
+    \item \textbf{tempo e eventos de teclado} no Duelo de Reflexo (intervalo aleatório e medição do tempo de reação);
+    \item \textbf{embaralhamento, comparação e bloqueio temporário} no Jogo da Memória;
+    \item \textbf{verificação de combinações e jogadas automáticas} no Jogo da Velha;
+    \item \textbf{turnos com informação escondida} no Pedra, Papel e Tesoura;
+    \item \textbf{manipulação de texto e listas de palavras} na Forca.
+\end{itemize}
 
-Cada jogo apresenta características próprias de interação, exigindo a implementação de diferentes estruturas de dados, manipulação de eventos, atualização dinâmica da interface e controle do estado da aplicação. Durante o desenvolvimento foram aplicados conceitos relacionados à programação web, manipulação do DOM, estilização responsiva, lógica de programação e organização modular do código.
+Nos testes realizados, as funcionalidades se comportaram como esperado: detecção de vitória, derrota e empate, atualização da tela, reinício das partidas e interação entre jogadores.
 
-Os testes realizados demonstraram o correto funcionamento das funcionalidades implementadas, incluindo detecção de vitórias, derrotas e empates, atualização automática das interfaces, reinicialização das partidas e interação entre jogadores. O projeto atingiu os objetivos propostos, resultando em uma plataforma funcional, visualmente padronizada e de fácil utilização.
+\section{Como rodar o projeto}
+\label{sec:rodar}
 
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=0.85\textwidth]{imgs/InterfaceSite.png}
-    \caption{Interface final da plataforma Play UEL contendo todos os jogos desenvolvidos.}
-\end{figure}
+Como o site usa apenas HTML, CSS e JavaScript, não é preciso instalar nada:
+\begin{enumerate}
+    \item baixar o código do repositório do projeto (\texttt{git clone} ou ``Download ZIP'' no GitHub);
+    \item abrir o arquivo HTML da página inicial em qualquer navegador;
+    \item para editar, usar um editor como o VS Code; a extensão \emph{Live Server} recarrega a página automaticamente a cada alteração salva.
+\end{enumerate}
 
+\section{Considerações finais e próximos passos}
+\label{sec:conclusao}
+
+O Play UUel mostrou que é possível aprender desenvolvimento web construindo algo concreto desde o primeiro mês. O resultado é um projeto real que os participantes podem mostrar em seus portfólios.
+
+Para quem quiser continuar, ficam as sugestões:
+\begin{itemize}
+    \item \textbf{publicar o site} em uma plataforma gratuita (como o GitHub Pages), objetivo previsto no pré-projeto, para que qualquer pessoa possa jogar pela internet;
+    \item adaptar os jogos para \textbf{celular}, com toques na tela no lugar das teclas;
+    \item tornar o adversário do Jogo da Velha mais inteligente, com níveis de dificuldade;
+    \item adicionar novos jogos seguindo a mesma estrutura de três arquivos.
+\end{itemize}

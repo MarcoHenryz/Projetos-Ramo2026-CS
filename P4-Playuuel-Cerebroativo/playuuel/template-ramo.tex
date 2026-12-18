@@ -1,0 +1,93 @@
+% =====================================================================
+% Template oficial dos relatórios do Ramo Estudantil IEEE - UEL
+% (baseado no relatório final do P3). Incluído por main-texto.tex
+% antes de \begin{document}. Logos em figs_template/.
+% =====================================================================
+\usepackage[brazilian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{avant}
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titling}
+\usepackage{wrapfig}
+\usepackage{indentfirst}
+\usepackage[left=2cm, right=2cm, top=1cm, bottom=2cm, includeheadfoot, headheight=2cm]{geometry}
+\usepackage{wallpaper}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{csquotes}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listingsutf8}
+
+% Cores e estilo dos códigos (listings)
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\renewcommand{\lstlistingname}{C\'odigo}
+\lstset{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\small,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    inputencoding=utf8/latin1
+}
+
+% Cabeçalho e rodapé do Ramo
+\usepackage{fancyhdr}
+\setlength{\headheight}{70pt}
+\newcommand{\ramoCabecalhoRodape}{
+  \renewcommand{\headrulewidth}{2pt}
+  \renewcommand{\footrulewidth}{2pt}
+  \renewcommand{\headrule}{{\color{black}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}}
+  \renewcommand{\footrule}{{\color{black}\vskip-\footruleskip\vskip-\footrulewidth
+    \hrule width\headwidth height\footrulewidth\vskip\footruleskip}}
+  \fancyhf{}
+  \lhead{\includegraphics[height=2cm]{figs_template/ieeelogo1pb.jpg}\vspace{0.3cm}}
+  \chead{{\LARGE \bf Ramo Estudantil IEEE - UEL}\vspace{1.0cm}}
+  \rhead{\includegraphics[height=2cm]{figs_template/logouel.jpg}\vspace{0.3cm}}
+  \cfoot{{\small Contato do Ramo: sb.uel@ieee.org}\\{\small Institute of Electrical and Electronics Engineers - IEEE}\\{\small Universidade Estadual de Londrina - UEL $\bullet$ Paraná - Brasil}}
+}
+\fancypagestyle{RAMOIEEE}{\ramoCabecalhoRodape\rfoot{\small\thepage}}
+\fancypagestyle{RAMOCAPA}{\ramoCabecalhoRodape}
+\pagestyle{RAMOIEEE}
+
+% Capa padrão:
+% \capaRamo{Líder}{Título do projeto}{Integrante 1 \\ Integrante 2 \\ ...}
+\newcommand{\capaRamo}[3]{%
+  \begin{titlepage}
+  \thispagestyle{RAMOCAPA}
+  \begin{center}
+    \vspace*{20pt}
+    \fbox{\textbf{Gestão}} \\[5pt]
+    \textbf{Presidente:} Marco Antônio C. Henry \\
+    \textbf{Vice-Presidente:} Nicolas Oliveira \\
+    \textbf{Líder do Projeto:} #1 \\[15pt]
+    \fbox{\textbf{Relatório final}} \\[8pt]
+    {\Large\textbf{#2}} \\[30pt]
+    \includegraphics[width=0.6\textwidth]{figs_template/IEEE-CS_LogoTM-orange.png}
+  \end{center}
+  \vfill
+  \begin{flushright}
+    \fbox{\textbf{Integrantes}} \\[5pt]
+    #3
+  \end{flushright}
+  \end{titlepage}
+}
