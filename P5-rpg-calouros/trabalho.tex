@@ -1,20 +1,105 @@
+\section{Glossário}
+\label{sec:glossario}
 
+\begin{description}
+    \item[Godot] \emph{Engine} (programa para criar jogos) gratuita e de código aberto. O projeto usou a versão 4.5 (dev3). Os jogos são programados em GDScript, uma linguagem parecida com Python.
+    \item[Nó (\emph{node})] O bloco básico do Godot. Cada nó tem uma função: mostrar uma imagem, tocar um som, detectar colisão, mover um personagem.
+    \item[Cena (\emph{scene})] Um conjunto de nós organizados em árvore, que forma uma parte do jogo, como o mapa, o personagem ou a tela de batalha. Cenas podem conter outras cenas.
+    \item[TileMapLayer] Nó usado para montar mapas a partir de pequenos ``ladrilhos'' (\emph{tiles}) de imagem, como um quebra-cabeça.
+    \item[CharacterBody2D] Nó para personagens que se movem e colidem com o cenário, como o jogador.
+    \item[Area2D] Nó que detecta quando algo entra em uma região. Usado para perceber que o jogador encostou em um inimigo.
+    \item[Signal] Aviso que um nó emite quando algo acontece (um botão clicado, um corpo que entrou na área). Outros nós podem ``escutar'' esse aviso e reagir.
+    \item[NPC] Sigla de \emph{Non-Player Character}: personagem controlado pelo jogo, como vendedores e moradores.
+    \item[Sprite] Imagem 2D de um personagem, objeto ou cenário.
+\end{description}
 
-%\input{secao1}
-\section{Fase Introdutória}
-    No mês de abril e maio, o foco do projeto foi familiarização com ferramentas, nominalmente a estrutura básica de nós e cenas dentro da engine Godot (versão 4.5-dev3).
-\subsection{Início}
-    Foi atribuído aos membros do grupo a tarefa de buscar, assistir e seguir um tutorial de desenvolvimento de jogo na engine, onde não haveria cobrança de desenvolvimento de lógica profunda ou criação de biblioteca de recursos (imagens, cenários, etc.). 
-    O repositório na qual os membros podem compartilhar seus avanços foi criado, e o projeto propriamente dito pode ter início. 
-\subsection{Desenvolvimento}
-    O plano, como segue no momento, é criar o mapa e iniciar movimentação básica na cena de exploração - ambiente na qual o personagem se desloca e pode encontrar inimigos. Dentre as tarefas: criar o mapa a partir de recursos obtidos online (TileMapLayer), criação do personagem e colisão (Area2D), implementação de movimentação (CharacterBody2D). Cabe ainda a atribuição de tarefas entre os membros. 
+\section{Abril e maio: familiarização com o Godot}
+\label{sec:abrmai}
 
-\section{Início do projeto}
-    A partir do mês de junho, o projeto teve início propriamente dito. 
-\subsection{Junho, Julho}
-    Foi realizada a distribuição de tarefas para os membros do grupo. Entre elas, a criação da história, estabelecimento básico de mecânicas e sistemas de jogo, interação com NPCs e sistema de loja e inventário. Mesmo assim, pouco progresso propriamente dito foi feito.
+Como abril e maio coincidiram com o período de provas, o foco foi aprender a ferramenta sem cobrança de lógica complexa. Cada membro deveria encontrar e seguir um tutorial de criação de jogo no Godot, aprendendo a estrutura básica de nós e cenas. O pré-projeto indicava como material:
+\begin{itemize}
+    \item a documentação oficial do Godot sobre nós e cenas;
+    \item a playlist ``Começando na Godot 4'' e o projeto prático ``Pong na Godot 4'', do canal Desenvolvendo Jogos;
+    \item a playlist ``Tutorial Godot 4 (Plataforma 2D)'', do canal Clécio Espíndola.
+\end{itemize}
 
-\section{Inatividade/Downtime}
-    Devido à falta de comunicação, diversos encargos acadêmicos, infortúnios técnicos e falta de organização, houve uma parada nos desenvolvimentos do projeto.
-\subsection{Agosto, Setembro, Outubro}
-    Algum progresso foi realizado. Foram desenvolvidos os menus de configurações, aprofundamento da história, mapa e movimentação, entre outros. Comunicação no grupo continuou precária. O objetivo para o próximo mês, e entrega final, é finalizar a cena de combate, menus de loja e inventário, o mapa final, e a integração dos módulos desenvolvidos por cada um dos membros.
+Também foi criado o repositório onde os membros compartilham o código. O próximo passo definido foi construir a cena de exploração:
+\begin{itemize}
+    \item montar o mapa a partir de imagens obtidas on-line, com um \texttt{TileMapLayer};
+    \item criar o personagem e sua colisão, com um \texttt{Area2D};
+    \item implementar a movimentação, com um \texttt{CharacterBody2D}.
+\end{itemize}
+
+\section{Junho e julho: divisão de tarefas}
+\label{sec:junjul}
+
+O desenvolvimento do jogo começou de fato em junho, com a divisão de tarefas entre os membros:
+\begin{itemize}
+    \item criação da história do jogo;
+    \item definição das mecânicas e sistemas básicos;
+    \item interação com NPCs;
+    \item sistema de loja e inventário.
+\end{itemize}
+Apesar da divisão, pouco progresso concreto foi feito nesse período.
+
+\section{Agosto a outubro: retomada}
+\label{sec:agoout}
+
+O projeto passou por uma fase de pouca atividade, causada por falta de comunicação entre os membros, excesso de trabalhos e provas da graduação, problemas técnicos e falta de organização. Mesmo assim, houve avanços:
+\begin{itemize}
+    \item menus de configurações;
+    \item aprofundamento da história;
+    \item mapa e movimentação do personagem.
+\end{itemize}
+A comunicação no grupo continuou difícil. A meta definida para a entrega final era concluir a cena de combate, os menus de loja e inventário e o mapa final, e integrar os módulos desenvolvidos por cada membro.
+
+\section{Situação final}
+\label{sec:situacao}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Parte do jogo} & \textbf{Situação} \\
+\midrule
+Mapa e movimentação do personagem & Desenvolvido \\
+Menus de configurações & Desenvolvido \\
+História & Desenvolvida \\
+Cena de combate por turnos & Pendente \\
+Loja e inventário & Pendente \\
+Mapa final & Pendente \\
+Integração das partes feitas por cada membro & Pendente \\
+\bottomrule
+\end{tabular}
+\caption{Estado das partes do jogo no último registro (outubro).}
+\end{table}
+
+\section{Lições aprendidas e próximos passos}
+\label{sec:proximos}
+
+A principal lição do projeto foi sobre organização de equipe: quando cada membro desenvolve sua parte isoladamente e a comunicação falha, juntar tudo no final se torna difícil. Para quem continuar, a recomendação é:
+\begin{enumerate}
+    \item \textbf{integrar primeiro:} reunir no repositório tudo o que cada membro já fez e garantir que o jogo abra e rode com essas partes;
+    \item \textbf{fechar o ciclo mínimo:} personagem anda no mapa, encosta no inimigo, a batalha abre, os turnos funcionam e o jogo mostra vitória ou derrota. O pré-projeto detalha esse caminho: troca de cena com \texttt{change\_scene\_to\_file}, botões ligados por \emph{signals}, um \texttt{Timer} para o intervalo entre os turnos e \texttt{RandomNumberGenerator} para as decisões do inimigo;
+    \item só depois acrescentar loja, inventário e NPCs;
+    \item manter reuniões curtas e frequentes, com tarefas pequenas e prazos claros.
+\end{enumerate}
+
+\section{Como abrir o projeto}
+\label{sec:rodar}
+
+\begin{enumerate}
+    \item instalar o Godot 4 (\url{https://godotengine.org}); o projeto foi iniciado na versão 4.5;
+    \item baixar o código do repositório do projeto;
+    \item no Godot, clicar em \emph{Importar} e selecionar o arquivo \texttt{project.godot} da pasta baixada;
+    \item pressionar F5 para rodar o jogo.
+\end{enumerate}
+
+\section*{Referências}
+\addcontentsline{toc}{section}{Referências}
+\begin{itemize}
+    \item Documentação oficial do Godot 4: \url{https://docs.godotengine.org/pt-br/4.x/}
+    \item Playlist ``Começando na Godot 4'', canal Desenvolvendo Jogos: \url{https://youtube.com/playlist?list=PLzjwaizNOg6Q5lLQc-Yf-EIj3WP3eVvCN}
+    \item Playlist ``Pong na Godot 4'', canal Desenvolvendo Jogos: \url{https://youtube.com/playlist?list=PLzjwaizNOg6QrTBD6P82sQQ6GTyag2jIh}
+    \item Playlist ``Tutorial Godot 4 (Plataforma 2D)'', canal Clécio Espíndola: \url{https://youtube.com/playlist?list=PL-oJEh-N3A3SOPWuMuulbnJv0BFgvBnVG}
+\end{itemize}
