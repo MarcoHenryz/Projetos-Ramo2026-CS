@@ -1,5 +1,18 @@
 \section{Introdução}
 \label{sec:introducao}
 
-\lipsum[1-2]
+Este relatório descreve o desenvolvimento do projeto de chat realizado por um grupo de calouros ao longo de 2026, no âmbito das atividades do Ramo Estudantil IEEE da Universidade Estadual de Londrina (UEL). O grupo se reuniu por afinidade em torno de temas ligados à cibersegurança e às redes de computadores, e o projeto foi pensado como uma forma de aplicar, na prática, os conceitos estudados.
 
+O objetivo do projeto foi construir, em Python, um chat no modelo cliente-servidor que utiliza o protocolo TCP, permitindo que vários usuários, em computadores diferentes de uma mesma rede, troquem mensagens em tempo real. Para isso foram utilizadas as bibliotecas \texttt{socket}, para a comunicação em rede, \texttt{threading}, para atender vários clientes ao mesmo tempo, e Pygame, para a construção da interface gráfica.
+
+O trabalho foi desenvolvido de forma incremental, em etapas mensais:
+
+\begin{itemize}
+	\item \textbf{Abril:} pesquisas introdutórias sobre ameaças digitais (malware, trojans, phishing, DDoS, entre outras), sobre o funcionamento básico da internet (endereços IP, portas e o modelo cliente-servidor) e revisão de Python, além da configuração do ambiente de desenvolvimento;
+	\item \textbf{Maio:} primeiros testes com a biblioteca \texttt{socket} e construção de um servidor TCP concorrente com \texttt{threading};
+	\item \textbf{Junho:} evolução para um chat em grupo, com identificação dos usuários por apelido (\emph{nickname}) e retransmissão das mensagens a todos os participantes. Essa versão, ainda executada pelo terminal, foi apresentada na Feira de Profissões da UEL;
+	\item \textbf{Agosto e setembro:} modularização do código e criação da primeira interface gráfica com Pygame;
+	\item \textbf{Outubro e novembro:} refinamento da interface, com nova paleta de cores, quebra automática de linhas, cores distintas para cada usuário e posicionamento dos elementos proporcional ao tamanho da janela.
+\end{itemize}
+
+O restante do relatório segue essa mesma ordem cronológica: cada seção apresenta as atividades de um período, os códigos produzidos e a explicação das principais mudanças. Ao final, as considerações finais resumem a trajetória do projeto e o aprendizado do grupo.

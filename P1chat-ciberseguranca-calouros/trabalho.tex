@@ -1,127 +1,126 @@
 
-% Configuração para exibição do código em Python
-\lstset{
-	language=Python,
-	basicstyle=\ttfamily\small,
-	keywordstyle=\color{blue},
-	stringstyle=\color{red},
-	commentstyle=\color{gray},
-	numbers=left,
-	numberstyle=\tiny\color{gray},
-	stepnumber=1,
-	frame=single,
-	breaklines=true,
-	showstringspaces=false
-}
+	\section{Relatório do mês de abril}
 
-
-	
-	\section{Relatório do mês de Abril}
-	
 	A primeira atividade do mês de abril foi uma pesquisa sobre:
 	\begin{itemize}
 		\item Malware --- programas maliciosos criados para danificar ou espionar computadores.
-		\item Ransomware --- tipo de vírus que ``sequestra'' os arquivos e pede dinheiro para devolvê-los.
+		\item Ransomware --- tipo de malware que ``sequestra'' os arquivos e pede dinheiro para devolvê-los.
 		\item Trojan (Cavalo de Troia) --- programa que se disfarça de algo útil, mas esconde uma ameaça.
 		\item Phishing --- golpe que tenta enganar a pessoa para roubar senhas ou dados (por e-mail ou site falso).
 		\item DDoS --- ataque que sobrecarrega um site com tantos acessos que ele sai do ar.
 		\item Man-in-the-Middle --- quando alguém intercepta a comunicação entre duas pessoas sem que elas percebam.
 	\end{itemize}
-	
-	\subsection*{Cybersegurança: Vírus (Trojan)}
-	
+
+	\subsection*{Cibersegurança: Trojan (Cavalo de Troia)}
+
 	Trojan é um tipo de malware que engana o usuário sobre sua verdadeira intenção. Geralmente, é espalhado por engenharia social, e-mails ou até anúncios falsos.
-	
-	A origem do nome ``trojan'' ou ``trojan horse'' (em português, ``cavalo de Troia'') vem da própria Guerra de Troia e do cavalo feito por Odisseu. Esse tipo de malware recebe esse nome porque se passa por algo legítimo, como processos de autenticação, com o objetivo de obter senhas dos usuários. Assim, com a senha e a conta, o invasor pode se passar pela vítima.
-	
+
+	A origem do nome ``trojan'' ou ``trojan horse'' (em português, ``cavalo de Troia'') vem da Guerra de Troia e do cavalo de madeira idealizado por Odisseu. Esse tipo de malware recebe esse nome porque se passa por algo legítimo, como processos de autenticação, com o objetivo de obter senhas dos usuários. Assim, com a senha e a conta, o invasor pode se passar pela vítima.
+
 	Hoje em dia, os métodos estão mais complexos: eles se disfarçam de programas legítimos. Contudo, em contraste com vírus e worms, não criam cópias de si mesmos --- esse é o motivo de não serem considerados vírus propriamente ditos. Dessa maneira, instalam-se diretamente no computador de forma silenciosa.
-	
-	A popularidade desse método se deve muito à sua facilidade de uso, pois qualquer pessoa pode acessar o computador de outra apenas com um arquivo. Eles também podem ter programações para realizar autodestruição após um comando ou determinado tempo.
-	
+
+	A popularidade desse método se deve muito à sua facilidade de uso, pois qualquer pessoa pode acessar o computador de outra apenas com um arquivo. Eles também podem ser programados para se autodestruir após um comando ou determinado tempo.
+
 	As infecções podem ocorrer, normalmente, de três maneiras:
 	\begin{itemize}
 		\item \textbf{Engenharia social:} o usuário recebe um e-mail infectado ou sofre um ataque de phishing; ao clicar ou baixar o arquivo, acaba sendo infectado.
 		\item \textbf{Downloads maliciosos:} geralmente por sites não confiáveis ou softwares piratas; ao baixar esses programas, a máquina passa a ser infectada.
 		\item \textbf{Vulnerabilidades de segurança:} menos comuns, ocorrem quando o usuário não baixa nada, mas possui um sistema desatualizado ou antigo, tornando-se alvo de ataques.
 	\end{itemize}
-	
+
 	Geralmente, após a instalação, o trojan possui três objetivos principais: roubar dados da vítima (como informações bancárias, senhas ou contas), controlar remotamente o dispositivo (podendo utilizá-lo em outros ataques) ou instalar outros malwares.
-	
-	Na maioria dos casos, é difícil perceber se você foi vítima ou não. Contudo, há alguns sinais, como: baixo desempenho da máquina (travamentos recorrentes ou até a ``tela azul''); alterações na área de trabalho e barra de tarefas (resolução, cor, ícones diferentes); presença de programas desconhecidos no gerenciador de tarefas; aumento de e-mails spam, anúncios e redirecionamentos para sites suspeitos.
-	
+
+	Na maioria dos casos, é difícil perceber se você foi vítima ou não. Contudo, há alguns sinais, como: baixo desempenho da máquina (travamentos recorrentes ou até a ``tela azul''); alterações na área de trabalho e na barra de tarefas (resolução, cor, ícones diferentes); presença de programas desconhecidos no gerenciador de tarefas; aumento de e-mails de spam, anúncios e redirecionamentos para sites suspeitos.
+
 	Para evitar esses problemas, é recomendável: bloquear certos tipos de anexos em e-mails (como \texttt{*.EXE}, \texttt{*.BAT}, \texttt{*.CMD}, \texttt{*.SCR} e \texttt{*.JS}), evitar programas suspeitos, utilizar antivírus, usar VPNs e manter aplicativos e softwares sempre atualizados.
-	
+
 	Alguns dos principais tipos:
 	\begin{itemize}
 		\item Backdoor: o atacante invade o computador infectado e pode fazer praticamente qualquer coisa, controlando-o remotamente. Pode enviar, receber, executar e apagar arquivos, além de reiniciar o sistema. É frequentemente usado para criar redes zumbi (botnets).
 		\item Exploits: tiram proveito de vulnerabilidades em softwares ou aplicativos do computador infectado.
 		\item Clampi: aguarda uma transação bancária para roubar dados da conta. É extremamente eficiente em se ocultar e burlar firewalls.
 		\item Cryxos: a vítima recebe um aviso falso de infecção com um número de telefone; ao ligar, é chantageada por dinheiro ou induzida a conceder acesso à máquina.
-		\item FakeAV: fingem ser antivírus. Assim como os cryxos, tentam extorquir dinheiro com ameaças falsas.
+		\item FakeAV: fingem ser antivírus. Assim como os Cryxos, tentam extorquir dinheiro com ameaças falsas.
 		\item IM: acessam logins de aplicativos de mensagens, como WhatsApp, podendo ser usados para extorsão, envio de malware ou até ataques DDoS.
 		\item DDoS: realizam ataques distribuídos de negação de serviço, sobrecarregando um site com múltiplas solicitações, tornando-o indisponível.
-		\item Mailfinder: roubam senhas de e-mail para enviar vírus aos contatos da vítima.
+		\item Mailfinder: roubam endereços de e-mail para enviar vírus aos contatos da vítima.
 		\item Ransom: tornam o computador inutilizável e só restauram o acesso mediante pagamento, sendo usados em extorsões.
 		\item Acesso remoto (RAT): permitem ao invasor controle total do dispositivo, possibilitando roubo de dados, espionagem e distribuição de outros malwares para formar botnets.
 	\end{itemize}
-	
+
 	Referências:
 	\begin{itemize}
 		\item \cite{eset}
 		\item \cite{wiki1}
 		\item \cite{kaspersky_trojan}
 	\end{itemize}
-	
-	A segunda pesquisa do mês de abril foi: Entender o básico de como a internet funciona:
+
+	A segunda pesquisa do mês de abril teve como objetivo entender o básico de como a internet funciona:
 	\begin{itemize}
-		\item Como dados viajam de um computador a outro de forma simplificada.
+		\item Como dados viajam de um computador a outro, de forma simplificada.
 		\item O que é um endereço IP (o ``endereço'' do computador na rede).
 		\item O que é uma porta (como ``portas de entrada'' para diferentes serviços).
-		\item O que é cliente-servidor (um computador pede, o outro responde).
+		\item O que é o modelo cliente-servidor (um computador pede, o outro responde).
 	\end{itemize}
-	
+
 	\subsection*{Migração de Dados}
-	
-	A viagem de dados ocorre por meio de redes físicas (cabos) ou sem fio (wi-fi), possuindo diversas maneiras de se transferir, convertendo informações de uma máquina para outra em sinais elétricos, luz ou rádio, sendo transmitidos e recebidos em pacotes. Esses pacotes podem seguir caminhos diferentes pela internet para evitar congestionamentos e, ao chegar ao destino, são organizados novamente na ordem correta. Isso pode ser feito de forma que se conecte a mais do que dois computadores, podendo conectar cada um em um certo computador, porém é uma forma muito complicada, por isso é utilizado um roteador que pode conectar a outros roteadores para transmitir esses dados de uma forma que necessite menos cabos, podendo se escalar a uma fonte infinita de computadores, sendo uma forma mais facilitada o uso de um provedor de serviços de internet (ISP) feito especificamente para isso, facilitando ainda mais a conexão.
-	
+
+	A viagem de dados ocorre por meio de redes físicas (cabos) ou sem fio (Wi-Fi). As informações de uma máquina são convertidas em sinais elétricos, luz ou ondas de rádio e transmitidas em pequenos blocos chamados pacotes. Esses pacotes podem seguir caminhos diferentes pela internet para evitar congestionamentos e, ao chegar ao destino, são reorganizados na ordem correta.
+
+	Seria possível ligar cada computador diretamente a todos os outros, mas isso se torna inviável conforme o número de máquinas cresce. Por isso são utilizados roteadores, que encaminham os dados e podem se conectar a outros roteadores, reduzindo a quantidade de cabos e permitindo que a rede cresça praticamente sem limite. Para chegar à internet, essas redes se conectam a um provedor de serviços de internet (ISP), que faz a ligação com as demais redes do mundo.
+
 	\subsection*{IPs (Internet Protocol)}
-	
-	O endereço IP é usado para identificar um computador para a recepção ou o envio de dados de um dispositivo específico, possuindo geralmente um formato composto em série de 4 números separados por pontos, por exemplo: 192.123.5.29. Sendo uma forma eficiente para computadores, porém para humanos não possui essa vantagem, por isso IPs podem ser apelidados, conhecidos como nome de domínio, por exemplo \texttt{google.com}, facilitando a sua compreensão, assim como ajuda na sua localização visto que endereços IPs mudam toda hora. IPs também possuem diferenças quanto ao IP público e privado, sendo o público o endereço do roteador na internet, já o privado é o endereço da sua própria máquina. Os IPs também possuem tipos diferentes de formatos como o: IPv4 (Protocol Version 4): usa endereços de 32 bits (123.456.7.89); IPv6 (Protocol Version 6): usa endereços de 128 bits (alfanuméricos, \texttt{1234:db7:ff00:32:8764}). Esses tipos possuem diferenças quanto a sua capacidade, formato, segurança (IPsec embutido em IPv6 e opcional em IPv4), configuração (IPv6 possui autoconfiguração automática) e cabeçalho (IPv6 mais simples).
-	
+
+	O endereço IP é usado para identificar um dispositivo na rede, permitindo o envio e a recepção de dados. No formato mais comum, ele é composto por quatro números de 0 a 255 separados por pontos, por exemplo: \texttt{192.168.5.29}. Esse formato é eficiente para computadores, mas difícil de memorizar para humanos; por isso existem os nomes de domínio, como \texttt{google.com}, que são traduzidos em endereços IP pelo DNS. Isso também ajuda quando o endereço IP de um serviço muda, já que o nome continua o mesmo.
+
+	Há ainda a diferença entre IP público e privado: o público é o endereço pelo qual o roteador é visto na internet, enquanto o privado identifica cada máquina dentro da rede local. Os IPs também possuem duas versões:
+	\begin{itemize}
+		\item IPv4 (Internet Protocol version 4): usa endereços de 32 bits (ex.: \texttt{192.168.0.1});
+		\item IPv6 (Internet Protocol version 6): usa endereços de 128 bits, escritos em hexadecimal (ex.: \texttt{2001:db8:85a3::8a2e:370:7334}).
+	\end{itemize}
+	Essas versões diferem quanto à capacidade de endereços, ao formato, à segurança (IPsec é parte da especificação do IPv6 e opcional no IPv4), à configuração (o IPv6 possui autoconfiguração) e ao cabeçalho (mais simples no IPv6).
+
 	\subsection*{Portas de Entrada (Portas de Protocolos de Rede)}
-	
-	Portas de redes são um meio para que um serviço funcione, direcionando aplicações e serviços para um destino receber dados de uma forma simplificada. Cada porta de entrada possui grupos diferentes, como por exemplo a porta 80/443 é usada para tráfego de web (navegador) e a porta 22 usada para conexão segura (SSH). Cada porta possui 16 bits, existem 65534 portas possíveis que cada servidor pode usar, tendo outros protocolos usados por meio de uma autoridade de atribuição de números da internet (IANA), possuindo cada porta um tipo de serviço para que não haja conflitos ou imprevistos na internet, como: 53 = DNS; 67, 68 = DHCP; 80 = HTTP; 110 = POP3; 443 = HTTPS. O TCP e UDP são os protocolos mais básicos da comunicação de computadores. TCP: apresenta latência na transferência de dados, porém garante a entrega dos dados. UDP: transmite grandes quantidades de dados, porém não garante a entrega dos dados. Ambos os protocolos necessitam de endereço IP e portas para funcionar, e devido aos seus comportamentos é recomendado utilizar o IANA, tendo algumas portas que somente funcionam com TCP ou UDP, assim como TCP e UDP.
-	
+
+	Portas são números que identificam qual aplicação ou serviço de uma máquina deve receber os dados que chegam. Por exemplo, as portas 80 e 443 são usadas para tráfego web (navegador) e a porta 22 para conexões seguras (SSH). Cada porta é representada por um número de 16 bits, o que permite 65.536 portas (de 0 a 65535). A IANA (\emph{Internet Assigned Numbers Authority}) é a autoridade responsável por padronizar quais serviços usam quais portas, evitando conflitos. Alguns exemplos: 53 = DNS; 67 e 68 = DHCP; 80 = HTTP; 110 = POP3; 443 = HTTPS.
+
+	O TCP e o UDP são os protocolos de transporte mais básicos da comunicação entre computadores:
+	\begin{itemize}
+		\item \textbf{TCP:} estabelece uma conexão antes de transmitir e garante a entrega e a ordem dos dados, ao custo de uma latência maior;
+		\item \textbf{UDP:} não estabelece conexão e não garante a entrega nem a ordem dos dados, mas é mais rápido e leve, sendo usado, por exemplo, em transmissões de vídeo e jogos online.
+	\end{itemize}
+	Ambos utilizam endereço IP e porta para identificar o destino. Algumas portas padronizadas pela IANA são usadas apenas com TCP, outras apenas com UDP e outras com ambos.
+
 	\subsection*{Cliente-Servidor}
-	
-	Cliente-servidor é um modelo de rede baseado em requisições e respostas: os clientes fazem as requisições de acesso aos serviços ou recursos e os servidores fornecem o serviço ou o recurso designado na rede, sendo necessária uma rede que permita a conexão entre os clientes e servidores.
-	
+
+	Cliente-servidor é um modelo de rede baseado em requisições e respostas: os clientes fazem as requisições de acesso aos serviços ou recursos e os servidores fornecem o serviço ou o recurso solicitado, sendo necessária uma rede que permita a conexão entre os clientes e os servidores.
+
 	Referências:
 	\begin{itemize}
-		\item Como a Internet funciona? --- Aprendendo desenvolvimento web | MDN
+		\item \cite{mdn_internet}
 		\item \url{https://www.youtube.com/watch?v=W-_jjmkUH9k}
 		\item \url{https://www.youtube.com/watch?v=jWo792sVGBY&t=85s}
 		\item \url{https://www.youtube.com/watch?v=FaTlrHq8RKM}
 		\item \url{https://www.youtube.com/watch?v=Xmu-EpxcROM&t=147s}
 	\end{itemize}
-	
-	A terceira atividade do mês de abril foi algumas revisões sobre Python.
-	
-	Faça um programa que receba o raio $r$, e exiba o comprimento da circunferência $C$, a área do círculo $A_c$, a área superficial da esfera $A_s$ e o volume da esfera $V$.
+
+	A terceira atividade do mês de abril foi uma revisão de Python, com o seguinte exercício.
+
+	Faça um programa que receba o raio $r$ e exiba o comprimento da circunferência $C$, a área do círculo $A_c$, a área superficial da esfera $A_s$ e o volume da esfera $V$.
 	\[
 	C = 2\pi r \qquad A_c = \pi r^2 \qquad V = \frac{4}{3}\pi r^3 \qquad A_s = 4\pi r^2
 	\]
-	
-	\begin{pycode}
-		raio = float(input('informe seu raio\n'))
-		pi = 3.1415
-		c = 2*pi*raio
-		v = (4/3)*pi*raio**3
-		ac = pi*raio**2
-		ass = 4*pi*raio**2
-		print(f"comprimeto: {c}\nvolume: {v}\narea do circulo: {ac}\narea superficial: {ass}")
-	\end{pycode}
-	
+
+\begin{pycode}
+raio = float(input('informe seu raio\n'))
+pi = 3.1415
+c = 2*pi*raio
+v = (4/3)*pi*raio**3
+ac = pi*raio**2
+ass = 4*pi*raio**2
+print(f"comprimento: {c}\nvolume: {v}\narea do circulo: {ac}\narea superficial: {ass}")
+\end{pycode}
+
 	Na primeira semana de maio, a atividade foi configurar o ambiente de desenvolvimento:
 	\begin{itemize}
 		\item Instalar o Python 3 (se necessário) e o VS Code com a extensão Python.
@@ -133,123 +132,123 @@
 		\end{itemize}
 		\item Entender o pip (gerenciador de pacotes) e criar um \verb|requirements.txt|.
 	\end{itemize}
-	
-	Nessa atividade, eu instalei uma venv no VS Code, com a versão 3.14.4 do Python. Aprendi também que para ativar o meu ambiente virtual eu utilizo o comando \verb|.\venv\Scripts\activate|, e para desativar utiliza-se o comando \verb|deactivate|.
-	
+
+	Nessa atividade, foi criado um ambiente virtual (venv) no VS Code, com a versão 3.14.4 do Python. Aprendemos também que, no Windows, o ambiente virtual é ativado com o comando \verb|.\venv\Scripts\activate| e desativado com o comando \verb|deactivate|.
+
 	\section{Relatório do mês de maio}
-	
-	Neste mês fizemos os primeiros testes com a biblioteca \verb|socket|, e já começamos a estruturar o chat com o modelo cliente e servidor.
-	
+
+	Neste mês fizemos os primeiros testes com a biblioteca \verb|socket| e já começamos a estruturar o chat com o modelo cliente-servidor.
+
 	\subsection*{Parte do cliente}
-	
-	\begin{pycode}
-		import socket
-		
-		HEADER = 64
-		PORT = 5050
-		FORMAT = 'utf-8'
-		DISCONNECT_MESSAGE = "!DISCONNECT"
-		SERVER = socket.gethostbyname(socket.gethostname())
-		ADDR = (SERVER, PORT)
-		
-		client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-		client.connect(ADDR)
-		
-		def send(msg):
-		message = msg.encode(FORMAT)
-		msg_length = len(message)
-		send_length = str(msg_length).encode(FORMAT)
-		send_length += b' ' * (HEADER - len(send_length))
-		client.send(send_length)
-		client.send(message)
-		print(client.recv(2048).decode(FORMAT))
-		
-		connected = True
-		
-		while connected:
-		msg = input()
-		send(msg)
-		
-		if msg == DISCONNECT_MESSAGE:
-		connected = False
-		
-		client.close()
-	\end{pycode}
-	
+
+\begin{pycode}
+import socket
+
+HEADER = 64
+PORT = 5050
+FORMAT = 'utf-8'
+DISCONNECT_MESSAGE = "!DISCONNECT"
+SERVER = socket.gethostbyname(socket.gethostname())
+ADDR = (SERVER, PORT)
+
+client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+client.connect(ADDR)
+
+def send(msg):
+    message = msg.encode(FORMAT)
+    msg_length = len(message)
+    send_length = str(msg_length).encode(FORMAT)
+    send_length += b' ' * (HEADER - len(send_length))
+    client.send(send_length)
+    client.send(message)
+    print(client.recv(2048).decode(FORMAT))
+
+connected = True
+
+while connected:
+    msg = input()
+    send(msg)
+
+    if msg == DISCONNECT_MESSAGE:
+        connected = False
+
+client.close()
+\end{pycode}
+
 	\subsection*{Parte do servidor}
-	
-	\begin{pycode}
-		import socket
-		import threading
-		
-		HEADER = 64
-		PORT = 5050
-		SERVER = socket.gethostbyname(socket.gethostname())
-		ADDR = (SERVER, PORT)
-		FORMAT = 'utf-8'
-		DISCONNECT_MESSAGE = "!DISCONNECT"
-		
-		server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-		server.bind(ADDR)
-		
-		def handle_client(conn, addr):
-		print(f"[NEW CONNECTION] {addr} connected.")
-		
-		connected = True
-		while connected:
-		msg_length = conn.recv(HEADER).decode(FORMAT)
-		if msg_length:
-		msg_length = int(msg_length)
-		msg = conn.recv(msg_length).decode(FORMAT)
-		if msg == DISCONNECT_MESSAGE:
-		connected = False
-		
-		print(f"[{addr}] {msg}")
-		conn.send("Message received".encode(FORMAT))
-		
-		conn.close()
-		
-		def start():
-		server.listen()
-		print(f"[LISTENING] Server is listening on {SERVER}")
-		while True:
-		conn, addr = server.accept()
-		thread = threading.Thread(target=handle_client, args=(conn, addr))
-		thread.start()
-		print(f"[ACTIVE CONNECTIONS] {threading.active_count() - 1}")
-		
-		print("[STARTING] server is starting...")
-		start()
-	\end{pycode}
-	
+
+\begin{pycode}
+import socket
+import threading
+
+HEADER = 64
+PORT = 5050
+SERVER = socket.gethostbyname(socket.gethostname())
+ADDR = (SERVER, PORT)
+FORMAT = 'utf-8'
+DISCONNECT_MESSAGE = "!DISCONNECT"
+
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server.bind(ADDR)
+
+def handle_client(conn, addr):
+    print(f"[NEW CONNECTION] {addr} connected.")
+
+    connected = True
+    while connected:
+        msg_length = conn.recv(HEADER).decode(FORMAT)
+        if msg_length:
+            msg_length = int(msg_length)
+            msg = conn.recv(msg_length).decode(FORMAT)
+            if msg == DISCONNECT_MESSAGE:
+                connected = False
+
+            print(f"[{addr}] {msg}")
+            conn.send("Message received".encode(FORMAT))
+
+    conn.close()
+
+def start():
+    server.listen()
+    print(f"[LISTENING] Server is listening on {SERVER}")
+    while True:
+        conn, addr = server.accept()
+        thread = threading.Thread(target=handle_client, args=(conn, addr))
+        thread.start()
+        print(f"[ACTIVE CONNECTIONS] {threading.active_count() - 1}")
+
+print("[STARTING] server is starting...")
+start()
+\end{pycode}
+
 	\subsection*{Explicação do código}
-	
+
 	Este código implementa um servidor TCP concorrente utilizando as bibliotecas \verb|socket| e \verb|threading|. O objetivo do programa é permitir que vários clientes se conectem simultaneamente, criando uma thread para cada conexão.
-	
+
 	\textbf{Bibliotecas usadas:}
 	\begin{itemize}
-		\item \verb|import socket| --- biblioteca responsável pela comunicação em rede. Permite criar servidores, criar clientes, enviar e receber mensagens.
-		\item \verb|import threading| --- biblioteca responsável por criar \emph{threads}, que permitem executar várias tarefas ao mesmo tempo. No projeto do chat: 1 cliente corresponde a 1 thread, e vários clientes a várias threads.
+		\item \verb|import socket| --- biblioteca responsável pela comunicação em rede. Permite criar servidores e clientes, além de enviar e receber mensagens.
+		\item \verb|import threading| --- biblioteca responsável por criar \emph{threads}, que permitem executar várias tarefas ao mesmo tempo. No projeto do chat, cada cliente conectado é atendido por uma thread própria.
 	\end{itemize}
-	
+
 	\textbf{Configurações iniciais:}
 	\begin{itemize}
-		\item \verb|HEADER = 64| --- define que os primeiros 64 bytes enviados conterão o tamanho da mensagem (ex.: mensagem ``Olá'' tem tamanho 3).
+		\item \verb|HEADER = 64| --- define que os primeiros 64 bytes enviados conterão o tamanho da mensagem (ex.: a mensagem ``Oi'' tem tamanho 2).
 		\item \verb|PORT = 5050| --- porta utilizada pelo servidor.
 		\item \verb|SERVER = socket.gethostbyname(socket.gethostname())| --- obtém automaticamente o endereço IP da máquina (ex.: 192.168.1.10).
 		\item \verb|ADDR = (SERVER, PORT)| --- agrupa IP e porta (ex.: ("192.168.1.10", 5050)).
-		\item \verb|FORMAT = 'utf-8'| --- define a codificação utilizada, convertendo texto em bytes.
+		\item \verb|FORMAT = 'utf-8'| --- define a codificação utilizada para converter texto em bytes.
 		\item \verb|DISCONNECT_MESSAGE = "!DISCONNECT"| --- mensagem utilizada para encerrar a conexão.
 	\end{itemize}
-	
+
 	\textbf{Criação do servidor:} \verb|socket.socket(AF_INET, SOCK_STREAM)| cria um socket TCP, em que \verb|AF_INET| indica IPv4 e \verb|SOCK_STREAM| indica TCP. O TCP garante ordem, entrega e confiabilidade. Em seguida, \verb|server.bind(ADDR)| associa o servidor ao endereço (IP + porta).
-	
-	\textbf{Função \texttt{handle\_client()}:} executada por cada thread, recebe \verb|conn| (conexão com o cliente) e \verb|addr| (endereço do cliente). Cada cliente conectado executa uma instância dessa função. O loop \verb|while connected| mantém a comunicação ativa: recebe os primeiros 64 bytes que indicam o tamanho da mensagem, converte para número, recebe a mensagem real e a exibe. Se a mensagem for \verb|!DISCONNECT|, encerra a comunicação. A cada mensagem o servidor envia a confirmação ``Message received'' e, ao final, fecha a conexão com \verb|conn.close()|.
-	
-	\textbf{Função \texttt{start()}:} responsável por iniciar o servidor. \verb|server.listen()| coloca o servidor em modo de espera e o loop \verb|while True| o mantém funcionando continuamente. \verb|server.accept()| espera um cliente conectar e retorna a conexão e o endereço.
-	
+
+	\textbf{Função \texttt{handle\_client()}:} executada por cada thread, recebe \verb|conn| (conexão com o cliente) e \verb|addr| (endereço do cliente). Cada cliente conectado executa uma instância dessa função. O loop \verb|while connected| mantém a comunicação ativa: recebe os primeiros 64 bytes, que indicam o tamanho da mensagem, converte-os para número, recebe a mensagem real e a exibe. Se a mensagem for \verb|!DISCONNECT|, encerra a comunicação. A cada mensagem o servidor envia a confirmação ``Message received'' e, ao final, fecha a conexão com \verb|conn.close()|.
+
+	\textbf{Função \texttt{start()}:} responsável por iniciar o servidor. \verb|server.listen()| coloca o servidor em modo de espera e o loop \verb|while True| o mantém funcionando continuamente. \verb|server.accept()| espera um cliente se conectar e retorna a conexão e o endereço.
+
 	\textbf{Uso do \texttt{threading}:} para cada conexão, \verb|threading.Thread(target=handle_client, args=(conn, addr))| cria uma thread, em que \verb|target| é a função executada e \verb|args| são os argumentos enviados. \verb|thread.start()| inicia a thread, atendendo o cliente em paralelo. \verb|threading.active_count() - 1| conta quantas threads estão ativas, subtraindo 1 para ignorar a thread principal.
-	
+
 	\textbf{Fluxo geral:}
 	\begin{verbatim}
 		Servidor inicia
@@ -264,15 +263,15 @@
 		-> Cliente desconecta
 		-> Fecha conexão
 	\end{verbatim}
-	
-	Este código implementa, portanto, um servidor concorrente usando Python, Socket e Threading.
-	
+
+	Este código implementa, portanto, um servidor concorrente usando Python, \texttt{socket} e \texttt{threading}.
+
 	\subsection*{A biblioteca \texttt{threading}}
-	
-	A biblioteca \verb|threading| do Python funciona como um substituto à ideia original de projeto, que seria a criação de um servidor central. Essa biblioteca permite a execução de múltiplas tarefas simultaneamente dentro do mesmo programa por meio de threads (linhas de execução). Ela é muito utilizada em aplicações que precisam realizar várias operações ao mesmo tempo, como servidores, comunicação em rede, leitura de arquivos e espera por entrada do usuário.
-	
-	No código, o threading foi usado para permitir que o servidor atendesse vários clientes ao mesmo tempo. Sempre que um cliente se conecta, o servidor cria uma nova thread responsável por tratar exclusivamente aquela conexão.
-	
+
+	A biblioteca \verb|threading| do Python permite a execução de múltiplas tarefas simultaneamente dentro do mesmo programa por meio de threads (linhas de execução). No projeto, ela substituiu a ideia original, que seria criar um processo separado para cada conexão no servidor central. Ela é muito utilizada em aplicações que precisam realizar várias operações ao mesmo tempo, como servidores, comunicação em rede, leitura de arquivos e espera por entrada do usuário.
+
+	No código, o \texttt{threading} foi usado para permitir que o servidor atendesse vários clientes ao mesmo tempo. Sempre que um cliente se conecta, o servidor cria uma nova thread responsável por tratar exclusivamente aquela conexão.
+
 	Principais funções utilizadas no código:
 	\begin{itemize}
 		\item \verb|threading.Thread()| --- cria uma nova thread. Exemplo: \verb|thread = threading.Thread(target=handle_client, args=(conn, addr))|.
@@ -281,851 +280,810 @@
 		\item \verb|start()| --- inicia a execução da thread.
 		\item \verb|threading.active_count()| --- retorna o número de threads ativas no programa.
 	\end{itemize}
-	
+
 	\section{Relatório do mês de junho}
-	
-	Nesse mês foram feitas algumas alterações no chat.
-	
+
+	Nesse mês o chat passou a funcionar em grupo: as mensagens de um cliente são repassadas a todos os outros, e cada usuário é identificado por um apelido.
+
 	\subsection*{Nova versão do cliente}
-	
-	\begin{pycode}
-		import socket
-		import threading
-		import time
-		
-		nickname = input("Choose a nickname: ")
-		
-		HEADER = 64
-		PORT = 5050
-		FORMAT = 'utf-8'
-		DISCONNECT_MESSAGE = "!DISCONNECT"
-		SERVER = "191.52.106.190"
-		ADDR = (SERVER, PORT)
-		
-		client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-		client.connect(ADDR)
-		
-		def receive():
-		while True:
-		try:
-		message = client.recv(1024).decode(FORMAT)
-		if message == 'NICK':
-		client.send(nickname.encode(FORMAT))
-		pass
-		else:
-		print(message)
-		except:
-		print("An error occurred")
-		client.close()
-		break
-		
-		def send():
-		connected = True
-		
-		while connected:
-		time.sleep(0.8)
-		user_input = input("> ")
-		
-		if user_input == DISCONNECT_MESSAGE:
-		print("Disconnecting from the server...")
-		connected = False
-		msg = DISCONNECT_MESSAGE
-		message = msg.encode(FORMAT)
-		msg_length = str(len(message)).encode(FORMAT)
-		msg_length += b' ' * (HEADER - len(msg_length))
-		client.send(msg_length)
-		client.send(message)
-		time.sleep(1)
-		
-		client.close()
-		break
-		
-		else:
-		msg = f"{nickname}: {user_input}"
-		message = msg.encode(FORMAT)
-		msg_length = str(len(message)).encode(FORMAT)
-		msg_length += b' ' * (HEADER - len(msg_length))
-		client.send(msg_length)
-		client.send(message)
-		
-		receive_thread = threading.Thread(target=receive)
-		receive_thread.start()
-		
-		send_thread = threading.Thread(target=send)
-		send_thread.start()
-	\end{pycode}
-	
+
+\begin{pycode}
+import socket
+import threading
+import time
+
+nickname = input("Choose a nickname: ")
+
+HEADER = 64
+PORT = 5050
+FORMAT = 'utf-8'
+DISCONNECT_MESSAGE = "!DISCONNECT"
+SERVER = "191.52.106.190"
+ADDR = (SERVER, PORT)
+
+client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+client.connect(ADDR)
+
+def receive():
+    while True:
+        try:
+            message = client.recv(1024).decode(FORMAT)
+            if message == 'NICK':
+                client.send(nickname.encode(FORMAT))
+            else:
+                print(message)
+        except:
+            print("An error occurred")
+            client.close()
+            break
+
+def send():
+    connected = True
+
+    while connected:
+        time.sleep(0.8)
+        user_input = input("> ")
+
+        if user_input == DISCONNECT_MESSAGE:
+            print("Disconnecting from the server...")
+            connected = False
+            msg = DISCONNECT_MESSAGE
+            message = msg.encode(FORMAT)
+            msg_length = str(len(message)).encode(FORMAT)
+            msg_length += b' ' * (HEADER - len(msg_length))
+            client.send(msg_length)
+            client.send(message)
+            time.sleep(1)
+
+            client.close()
+            break
+
+        else:
+            msg = f"{nickname}: {user_input}"
+            message = msg.encode(FORMAT)
+            msg_length = str(len(message)).encode(FORMAT)
+            msg_length += b' ' * (HEADER - len(msg_length))
+            client.send(msg_length)
+            client.send(message)
+
+receive_thread = threading.Thread(target=receive)
+receive_thread.start()
+
+send_thread = threading.Thread(target=send)
+send_thread.start()
+\end{pycode}
+
 	\subsection*{Nova versão do servidor}
-	
-	\begin{pycode}
-		import socket
-		import threading
-		
-		HEADER = 64
-		PORT = 5050
-		SERVER = "0.0.0.0"
-		ADDR = (SERVER, PORT)
-		FORMAT = "utf-8"
-		DISCONNECT_MESSAGE = "!DISCONNECT"
-		
-		server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-		server.bind(ADDR)
-		server.listen()
-		
-		clients = []
-		nicknames = []
-		
-		def remove_client(client):
-		index = clients.index(client)
-		client.close()
-		print(clients)
-		nickname = nicknames[index]
-		clients.remove(client)
-		print(f"{nickname} desconectou do chat")
-		broadcast(f"{nickname} left the chat".encode(FORMAT))
-		nicknames.remove(nickname)
-		
-		def broadcast(message):
-		for client in clients:
-		client.send(message)
-		
-		def handle_client(client, addr):
-		connected = True
-		while connected:
-		try:
-		msg_length = client.recv(HEADER).decode(FORMAT)
-		if msg_length:
-		msg_length = int(msg_length)
-		msg = client.recv(msg_length).decode(FORMAT)
-		if msg == DISCONNECT_MESSAGE:
-		remove_client(client)
-		break
-		broadcast(msg.encode(FORMAT))
-		
-		except:
-		remove_client(client)
-		break
-		client.close()
-		
-		def receive():
-		while True:
-		client, addr = server.accept()
-		print(f"Connected with {str(addr)}")
-		
-		client.send("NICK".encode(FORMAT))
-		nickname = client.recv(1024).decode(FORMAT)
-		nicknames.append(nickname)
-		clients.append(client)
-		
-		print(f"Nickname of client is {nickname}")
-		broadcast(f"{nickname} joined the chat".encode(FORMAT))
-		client.send("Connected to the server".encode(FORMAT))
-		
-		thread = threading.Thread(target=handle_client, args=(client, addr))
-		thread.start() 
-		
-		print("[STARTING] server is listening...")
-		receive()
-	\end{pycode}
-	
+
+\begin{pycode}
+import socket
+import threading
+
+HEADER = 64
+PORT = 5050
+SERVER = "0.0.0.0"
+ADDR = (SERVER, PORT)
+FORMAT = "utf-8"
+DISCONNECT_MESSAGE = "!DISCONNECT"
+
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server.bind(ADDR)
+server.listen()
+
+clients = []
+nicknames = []
+
+def remove_client(client):
+    index = clients.index(client)
+    client.close()
+    print(clients)
+    nickname = nicknames[index]
+    clients.remove(client)
+    print(f"{nickname} desconectou do chat")
+    broadcast(f"{nickname} left the chat".encode(FORMAT))
+    nicknames.remove(nickname)
+
+def broadcast(message):
+    for client in clients:
+        client.send(message)
+
+def handle_client(client, addr):
+    connected = True
+    while connected:
+        try:
+            msg_length = client.recv(HEADER).decode(FORMAT)
+            if msg_length:
+                msg_length = int(msg_length)
+                msg = client.recv(msg_length).decode(FORMAT)
+                if msg == DISCONNECT_MESSAGE:
+                    remove_client(client)
+                    break
+                broadcast(msg.encode(FORMAT))
+
+        except:
+            remove_client(client)
+            break
+    client.close()
+
+def receive():
+    while True:
+        client, addr = server.accept()
+        print(f"Connected with {str(addr)}")
+
+        client.send("NICK".encode(FORMAT))
+        nickname = client.recv(1024).decode(FORMAT)
+        nicknames.append(nickname)
+        clients.append(client)
+
+        print(f"Nickname of client is {nickname}")
+        broadcast(f"{nickname} joined the chat".encode(FORMAT))
+        client.send("Connected to the server".encode(FORMAT))
+
+        thread = threading.Thread(target=handle_client, args=(client, addr))
+        thread.start()
+
+print("[STARTING] server is listening...")
+receive()
+\end{pycode}
+
 	As principais atualizações feitas são:
-	
+
 	\begin{itemize}
-		\item \textbf{Na parte do cliente:} Ao iniciar o código, o programa solicita que o usuário informe seu nome (nickname), que será utilizado para identificá-lo no chat. O cliente passou a enviar e receber mensagens simultaneamente por meio de duas threads: uma responsável pelo envio e outra pelo recebimento das mensagens. Além disso, ele passa a receber mensagens enviadas por qualquer cliente conectado ao servidor, permitindo uma comunicação em grupo.
-		
-		\item \textbf{Na parte do servidor:} O servidor passou a manter uma lista dos clientes conectados e seus respectivos nicknames, permitindo identificar o remetente de cada mensagem. Quando um novo cliente entra no chat, todos os participantes recebem uma mensagem informando sua conexão; da mesma forma, quando um cliente se desconecta, todos são notificados. Outra mudança importante é a utilização do endereço \verb|0.0.0.0|, permitindo que o servidor aceite conexões por qualquer interface de rede.
+		\item \textbf{Na parte do cliente:} ao iniciar o código, o programa solicita que o usuário informe seu nome (nickname), que será utilizado para identificá-lo no chat. O cliente passou a enviar e receber mensagens simultaneamente por meio de duas threads: uma responsável pelo envio e outra pelo recebimento das mensagens. Além disso, ele passa a receber mensagens enviadas por qualquer cliente conectado ao servidor, permitindo uma comunicação em grupo.
+
+		\item \textbf{Na parte do servidor:} o servidor passou a manter uma lista dos clientes conectados e seus respectivos nicknames, permitindo identificar o remetente de cada mensagem. Quando um novo cliente entra no chat, todos os participantes recebem uma mensagem informando sua conexão; da mesma forma, quando um cliente se desconecta, todos são notificados. Outra mudança importante é a utilização do endereço \verb|0.0.0.0|, permitindo que o servidor aceite conexões por qualquer interface de rede.
 	\end{itemize}
-	
+
 	Novas funções:
-	
+
 	\begin{itemize}
-		\item \verb|receive()|: executada em uma thread separada, fica constantemente aguardando e exibindo as mensagens recebidas do servidor, permitindo que o usuário continue digitando enquanto recebe novas mensagens.
-		
+		\item \verb|receive()| (cliente): executada em uma thread separada, fica constantemente aguardando e exibindo as mensagens recebidas do servidor, permitindo que o usuário continue digitando enquanto recebe novas mensagens. No servidor, a função de mesmo nome aceita novas conexões e pede o nickname de cada cliente.
+
 		\item \verb|broadcast()|: envia uma mesma mensagem para todos os clientes conectados ao servidor, tornando possível o funcionamento do chat em grupo.
-		
+
 		\item \verb|remove_client()|: identifica o cliente que se desconectou, fecha sua conexão, remove-o das listas de clientes e nicknames e informa aos demais participantes que ele saiu do chat.
 	\end{itemize}
-	
-	
-	
-	
-	\section{Relatório do mês de Agosto e Setembro}
-	
-	Nesses dois meses a pesquisa do projeto se concentrou na biblioteca pygames, para criar uma interface para o chat, e também para modularizar o código para melhorar sua organização e coesão.
-	
+
+	\section{Relatório dos meses de agosto e setembro}
+
+	Nesses dois meses, a pesquisa do projeto se concentrou na biblioteca Pygame, para criar uma interface gráfica para o chat, e na modularização do código, para melhorar sua organização e coesão.
+
 	As referências utilizadas para as pesquisas foram principalmente:
-	
+
 	\begin{itemize}
 		\item \url{https://www.youtube.com/watch?v=AY9MnQ4x3zk&t=7762s}
 		\item \url{https://medium.com/@habbema/modulariza%C3%A7%C3%A3o-em-python-9b4a8c250bfd}
-	\end{itemize}  
-	
-	O código já modularizado com a interface incluida ficou divido em nove módulos que são \footnote{todos os arquivos tem .py no final}:
-	
-	\begin{itemize}
-		\item \texttt{client\_handler}
-		\item \texttt{manage\_client}
-		\item \texttt{client}
-		\item \texttt{comunicacao}
-		\item \texttt{config}
-		\item \texttt{interface}
-		\item \texttt{server\_connection}
-		\item \texttt{server\_socket}
-		\item \texttt{server}
 	\end{itemize}
-	
-	
-	
+
+	O código já modularizado, com a interface incluída, ficou dividido em nove módulos\footnote{Todos os arquivos têm a extensão \texttt{.py}.}:
+
+	\begin{itemize}
+		\item Cliente: \texttt{client}, \texttt{comunicacao}, \texttt{interface} e \texttt{config};
+		\item Servidor: \texttt{server}, \texttt{server\_socket}, \texttt{server\_connection}, \texttt{client\_handler} e \texttt{client\_manager}.
+	\end{itemize}
+
+	O módulo \texttt{config} guarda as configurações de rede e é usado tanto pelo cliente quanto pelo servidor.
+
 	\subsection*{Nova versão do cliente modularizado}
-	
-	
+
 	\begin{itemize}
-		\item \texttt{client\_handler}
-		
-		Este módulo é responsável por mandar as mesagens entre os clientes, codificando-as e decodificando-as ao chegar.
-		
-		\begin{pycode}
-			from config import HEADER, FORMAT, DISCONNECT_MESSAGE
-			from client_manager import broadcast, remove_client
-			
-			
-			def handle_client(client, addr):
-			connected = True
-			
-			while connected:
-			try:
-			msg_length = client.recv(HEADER).decode(FORMAT)
-			
-			if msg_length:
-			msg_length = int(msg_length)
-			msg = client.recv(msg_length).decode(FORMAT)
-			
-			if msg == DISCONNECT_MESSAGE:
-			remove_client(client)
-			break
-			
-			broadcast(msg.encode(FORMAT))
-			
-			except:
-			remove_client(client)
-			break
-			
-			client.close()
-		\end{pycode}	
-		
-		\item \texttt{manage\_client}
-		
-		Este módulo é responsável por gererciar os usuários conectados, exibindo as mensagens de conexão e de desconexão. Ademais, também é aqui que fica a lista de clientes e de seus respectivos nomes.
-		
-		\begin{pycode}
-			clients = []
-			nicknames = []
-			
-			
-			def broadcast(message):
-			for client in clients:
-			client.send(message)
-			
-			
-			def remove_client(client):
-			index = clients.index(client)
-			
-			client.close()
-			
-			print(clients)
-			
-			nickname = nicknames[index]
-			
-			clients.remove(client)
-			
-			print(f"{nickname} desconectou do chat")
-			
-			broadcast(f"{nickname} left the chat".encode("utf-8"))
-			
-			nicknames.remove(nickname)
-		\end{pycode}
-		
 		\item \texttt{client}
-		
-		Está é a main do código do cliente, onde aqui são feitas as operações que unem os outros módulos, para que assim seja possível o funcionamento do chat, com o envio e recebimento de mensagens além da interface.
-		
-		\begin{pycode}
-			import pygame
-			import interface
-			import comunicacao
-			
-			def main():
-			interface.inicializar_interface()
-			
-			if not comunicacao.conectar():
-			\texttt{print("Nao foi possivel conectar ao servidor. Encerrando...")}
-			interface.encerrar_interface()
-			return
-			
-			nickname = ""
-			texto_digitado = ""
-			tela_atual = "nickname"
-			
-			rodando = True
-			
-			while rodando and comunicacao.conectado: 
-			for evento in pygame.event.get():
-			if evento.type == pygame.QUIT:
-			rodando = False
-			
-			elif evento.type == pygame.KEYDOWN:
-			if tela_atual == "nickname":
-			if evento.key == pygame.K_RETURN:
-			if nickname.strip() != "":
-			tela_atual = "chat"
-			comunicacao.iniciar_receber(lambda: nickname) #labda cria funcoes sem nome(mais ideal pra coisas simples)
-			elif evento.key == pygame.K_BACKSPACE:
-			nickname = nickname[:-1]
-			elif evento.unicode.isprintable() and len(nickname) < 20:
-			nickname += evento.unicode
-			
-			elif tela_atual == "chat":
-			if evento.key == pygame.K_RETURN:
-			if texto_digitado.strip() != "":
-			msg = f"{nickname}: {texto_digitado}"
-			comunicacao.mandar(msg)
-			texto_digitado = ""
-			elif evento.key == pygame.K_BACKSPACE:
-			texto_digitado = texto_digitado[:-1]
-			elif evento.key == pygame.K_ESCAPE:
-			rodando = False
-			elif evento.unicode.isprintable():
-			texto_digitado += evento.unicode
-			
-			if tela_atual == "nickname":
-			interface.desenhar_tela_nickname(nickname)
-			elif tela_atual == "chat":
-			interface.desenhar_tela_chat(comunicacao.mensagens, texto_digitado)
-			
-			interface.controlar_fps(60)
-			
-			comunicacao.desconectar()
-			interface.encerrar_interface()
-			
-			if __name__ == "__main__":
-			main()
-		\end{pycode}
+
+		Esta é a função principal (\emph{main}) do cliente. Aqui são feitas as operações que unem os outros módulos, possibilitando o funcionamento do chat, com o envio e o recebimento de mensagens, além da interface.
+
+\begin{pycode}
+import pygame
+import interface
+import comunicacao
+
+def main():
+    interface.inicializar_interface()
+
+    if not comunicacao.conectar():
+        print("Nao foi possivel conectar ao servidor. Encerrando...")
+        interface.encerrar_interface()
+        return
+
+    nickname = ""
+    texto_digitado = ""
+    tela_atual = "nickname"
+
+    rodando = True
+
+    while rodando and comunicacao.conectado:
+        for evento in pygame.event.get():
+            if evento.type == pygame.QUIT:
+                rodando = False
+
+            elif evento.type == pygame.KEYDOWN:
+                if tela_atual == "nickname":
+                    if evento.key == pygame.K_RETURN:
+                        if nickname.strip() != "":
+                            tela_atual = "chat"
+                            comunicacao.iniciar_receber(lambda: nickname) # lambda cria funcoes sem nome (ideal para coisas simples)
+                    elif evento.key == pygame.K_BACKSPACE:
+                        nickname = nickname[:-1]
+                    elif evento.unicode.isprintable() and len(nickname) < 20:
+                        nickname += evento.unicode
+
+                elif tela_atual == "chat":
+                    if evento.key == pygame.K_RETURN:
+                        if texto_digitado.strip() != "":
+                            msg = f"{nickname}: {texto_digitado}"
+                            comunicacao.mandar(msg)
+                            texto_digitado = ""
+                    elif evento.key == pygame.K_BACKSPACE:
+                        texto_digitado = texto_digitado[:-1]
+                    elif evento.key == pygame.K_ESCAPE:
+                        rodando = False
+                    elif evento.unicode.isprintable():
+                        texto_digitado += evento.unicode
+
+        if tela_atual == "nickname":
+            interface.desenhar_tela_nickname(nickname)
+        elif tela_atual == "chat":
+            interface.desenhar_tela_chat(comunicacao.mensagens, texto_digitado)
+
+        interface.controlar_fps(60)
+
+    comunicacao.desconectar()
+    interface.encerrar_interface()
+
+if __name__ == "__main__":
+    main()
+\end{pycode}
 	\end{itemize}
-	
-	
+
 	\subsection*{Nova versão do servidor}
-	
+
 	\begin{itemize}
-		
+
+		\item \texttt{client\_handler}
+
+		Este módulo é responsável por receber as mensagens de cada cliente, decodificá-las e repassá-las a todos os participantes do chat.
+
+\begin{pycode}
+from config import HEADER, FORMAT, DISCONNECT_MESSAGE
+from client_manager import broadcast, remove_client
+
+
+def handle_client(client, addr):
+    connected = True
+
+    while connected:
+        try:
+            msg_length = client.recv(HEADER).decode(FORMAT)
+
+            if msg_length:
+                msg_length = int(msg_length)
+                msg = client.recv(msg_length).decode(FORMAT)
+
+                if msg == DISCONNECT_MESSAGE:
+                    remove_client(client)
+                    break
+
+                broadcast(msg.encode(FORMAT))
+
+        except:
+            remove_client(client)
+            break
+
+    client.close()
+\end{pycode}
+
+		\item \texttt{client\_manager}
+
+		Este módulo é responsável por gerenciar os usuários conectados, enviando as mensagens para todos e avisando quando alguém se desconecta. Também é aqui que ficam a lista de clientes e a de seus respectivos nomes.
+
+\begin{pycode}
+clients = []
+nicknames = []
+
+
+def broadcast(message):
+    for client in clients:
+        client.send(message)
+
+
+def remove_client(client):
+    index = clients.index(client)
+
+    client.close()
+
+    print(clients)
+
+    nickname = nicknames[index]
+
+    clients.remove(client)
+
+    print(f"{nickname} desconectou do chat")
+
+    broadcast(f"{nickname} left the chat".encode("utf-8"))
+
+    nicknames.remove(nickname)
+\end{pycode}
+
 		\item \texttt{server\_connection}
-		
-		Este módulo é responsável pelo aviso de conexões do cliente com o servidor central, mostrando o nome de quem aderiu a conversa.
-		
-		\begin{pycode}
-			import threading
-			
-			from config import FORMAT
-			from client_manager import clients, nicknames, broadcast
-			from client_handler import handle_client
-			
-			
-			def receive(server):
-			while True:
-			client, addr = server.accept()
-			
-			print(f"Connected with {str(addr)}")
-			
-			client.send("NICK".encode(FORMAT))
-			
-			nickname = client.recv(1024).decode(FORMAT)
-			
-			nicknames.append(nickname)
-			clients.append(client)
-			
-			print(f"Nickname of client is {nickname}")
-			
-			broadcast(f"{nickname} joined the chat".encode(FORMAT))
-			
-			client.send("Connected to the server".encode(FORMAT))
-			
-			thread = threading.Thread(
-			target=handle_client,
-			args=(client, addr)
-			)
-			
-			thread.start()
-			
-		\end{pycode}
-		
+
+		Este módulo aceita as conexões dos clientes com o servidor central, registra o nickname de cada um e avisa a todos quem entrou na conversa.
+
+\begin{pycode}
+import threading
+
+from config import FORMAT
+from client_manager import clients, nicknames, broadcast
+from client_handler import handle_client
+
+
+def receive(server):
+    while True:
+        client, addr = server.accept()
+
+        print(f"Connected with {str(addr)}")
+
+        client.send("NICK".encode(FORMAT))
+
+        nickname = client.recv(1024).decode(FORMAT)
+
+        nicknames.append(nickname)
+        clients.append(client)
+
+        print(f"Nickname of client is {nickname}")
+
+        broadcast(f"{nickname} joined the chat".encode(FORMAT))
+
+        client.send("Connected to the server".encode(FORMAT))
+
+        thread = threading.Thread(
+            target=handle_client,
+            args=(client, addr)
+        )
+
+        thread.start()
+\end{pycode}
+
 		\item \texttt{server\_socket}
-		
-		Módulo responsável pela integração da biblioteca socket, responsável pela possibilidade de intercomunicação, e criação do server em si.
-		
-		\begin{pycode}
-			import socket
-			
-			from config import ADDR
-			
-			
-			def create_server():
-			server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-			
-			server.bind(ADDR)
-			
-			server.listen()
-			
-			return server
-			
-		\end{pycode}
-		
+
+		Módulo responsável por criar o socket do servidor com a biblioteca \texttt{socket}, associá-lo ao endereço configurado e colocá-lo em modo de escuta.
+
+\begin{pycode}
+import socket
+
+from config import ADDR
+
+
+def create_server():
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+    server.bind(ADDR)
+
+    server.listen()
+
+    return server
+\end{pycode}
+
 		\item \texttt{server}
-		
-		Main do server, que o inicializa e mostra a mensagem que ele está apto a receber clientes.
-		
-		\begin{pycode}
-			from server_socket import create_server
-			from server_connection import receive
-			
-			server = create_server()
-			
-			print("[STARTING] server is listening...")
-			
-			receive(server)
-			
-		\end{pycode}
+
+		Função principal do servidor, que o inicializa e mostra a mensagem de que ele está apto a receber clientes.
+
+\begin{pycode}
+from server_socket import create_server
+from server_connection import receive
+
+server = create_server()
+
+print("[STARTING] server is listening...")
+
+receive(server)
+\end{pycode}
 	\end{itemize}
-	
-	
+
+
 	\subsection*{Interface}
-	
+
 	\begin{itemize}
-		
-		\item {Explicação}
-		Toda a interface é baseada na biblioteca de python, Pygames. Sendo assim, o código consiste basicamente em duas telas, a primeira é uma onde o usuário informa seu nome e, após ele apertar Enter, é direcionado para a próxima. Essa nova tela é o chat em si, onde o usuário pode interagir com os outros.
-		
-		A lógica por trás é simples: na tela inicial, após o usuário apertar Enter, ela é excluída e imediatamente reposta pela tela do chat. Além do mais, para fazer o efeito de subir das mensagens, é usada uma lista de palavras (as frases enviadas pelos usuários). Conforme vão sendo enviadas novas mensagens, seu eixo Y é atualizado, fazendo-as subir. Por fim, para não sobrecarregar a memória, quando seu Y passa o tamanho da tela, saindo da imagem, a frase é apagada da lista.
-		
-		\item {Código}
-		\begin{pycode}
-			import pygame
-			
-			AZUL = (1, 36, 86)
-			BRANCO = (245, 247, 250)
-			
-			LARGURA, ALTURA = 800, 600
-			tela = None
-			fonte = None
-			relogio = None
-			altura_linha = 0
-			y_input = 0
-			
-			def inicializar_interface():
-			global tela, fonte, relogio, altura_linha, y_input
-			pygame.init()
-			tela = pygame.display.set_mode((LARGURA, ALTURA))
-			pygame.display.set_caption("WhatsApp 2.0 :D")
-			relogio = pygame.time.Clock()
-			
-			fonte = pygame.font.SysFont("consolas", 24)
-			altura_linha = fonte.get_linesize()
-			y_input = ALTURA - altura_linha - 20
-			
-			def desenhar_tela_nickname(nickname):
-			tela.fill(AZUL)
-			
-			titulo = fonte.render("Whatsapp 2.0", True, BRANCO)
-			tela.blit(titulo, (300, 150))
-			
-			texto = fonte.render("Digite seu nickname:", True, BRANCO)
-			tela.blit(texto, (250, 250))
-			
-			nickname_surf = fonte.render(f"> {nickname}", True, BRANCO)
-			tela.blit(nickname_surf, (250, 310))
-			
-			instrucao = fonte.render("Pressione ENTER para continuar", True, BRANCO)
-			tela.blit(instrucao, (200, 400))
-			
-			pygame.display.flip()
-			
-			def desenhar_tela_chat(lista_mensagens, texto_digitado):
-			tela.fill(AZUL)
-			
-			y_atual = y_input - altura_linha
-			for msg in reversed(lista_mensagens):
-			if y_atual < 0:
-			break
-			msg_surf = fonte.render(msg, True, BRANCO)
-			tela.blit(msg_surf, (10, y_atual))
-			y_atual -= altura_linha
-			
-			texto_surf = fonte.render(f"> {texto_digitado}", True, BRANCO)
-			tela.blit(texto_surf, (10, y_input))
-			
-			pygame.display.flip()
-			
-			def controlar_fps(fps=60):
-			relogio.tick(fps)
-			
-			def encerrar_interface():
-			pygame.quit()
-			
-		\end{pycode}
+
+		\item \textbf{Explicação}
+
+		Toda a interface é baseada na biblioteca Pygame. O código consiste basicamente em duas telas: na primeira, o usuário informa seu nome e, após apertar Enter, é direcionado para a segunda, que é o chat em si, onde ele pode interagir com os outros usuários.
+
+		A lógica por trás é simples: a cada quadro, a tela atual é redesenhada por completo; quando o usuário aperta Enter na tela inicial, o programa passa a desenhar a tela do chat no lugar dela. Para fazer o efeito de subida das mensagens, é usada uma lista com as mensagens recebidas. As mensagens são desenhadas de baixo para cima, começando pela mais recente; assim, conforme chegam novas mensagens, as antigas sobem. Quando uma mensagem ultrapassaria o topo da tela, o desenho é interrompido, de forma que apenas as mensagens visíveis são desenhadas.
+
+		\item \textbf{Código}
+
+\begin{pycode}
+import pygame
+
+AZUL = (1, 36, 86)
+BRANCO = (245, 247, 250)
+
+LARGURA, ALTURA = 800, 600
+tela = None
+fonte = None
+relogio = None
+altura_linha = 0
+y_input = 0
+
+def inicializar_interface():
+    global tela, fonte, relogio, altura_linha, y_input
+    pygame.init()
+    tela = pygame.display.set_mode((LARGURA, ALTURA))
+    pygame.display.set_caption("WhatsApp 2.0 :D")
+    relogio = pygame.time.Clock()
+
+    fonte = pygame.font.SysFont("consolas", 24)
+    altura_linha = fonte.get_linesize()
+    y_input = ALTURA - altura_linha - 20
+
+def desenhar_tela_nickname(nickname):
+    tela.fill(AZUL)
+
+    titulo = fonte.render("Whatsapp 2.0", True, BRANCO)
+    tela.blit(titulo, (300, 150))
+
+    texto = fonte.render("Digite seu nickname:", True, BRANCO)
+    tela.blit(texto, (250, 250))
+
+    nickname_surf = fonte.render(f"> {nickname}", True, BRANCO)
+    tela.blit(nickname_surf, (250, 310))
+
+    instrucao = fonte.render("Pressione ENTER para continuar", True, BRANCO)
+    tela.blit(instrucao, (200, 400))
+
+    pygame.display.flip()
+
+def desenhar_tela_chat(lista_mensagens, texto_digitado):
+    tela.fill(AZUL)
+
+    y_atual = y_input - altura_linha
+    for msg in reversed(lista_mensagens):
+        if y_atual < 0:
+            break
+        msg_surf = fonte.render(msg, True, BRANCO)
+        tela.blit(msg_surf, (10, y_atual))
+        y_atual -= altura_linha
+
+    texto_surf = fonte.render(f"> {texto_digitado}", True, BRANCO)
+    tela.blit(texto_surf, (10, y_input))
+
+    pygame.display.flip()
+
+def controlar_fps(fps=60):
+    relogio.tick(fps)
+
+def encerrar_interface():
+    pygame.quit()
+\end{pycode}
 	\end{itemize}
-	
-	
+
+
 	\subsection*{Comunicação e Configurações}
-	
+
 	\begin{itemize}
 		\item \textbf{Comunicação}
-		
-		Parte da lógica da comunicação entre chats, utiliza theards e sockets. A lógica da comunicação é similar as versões anteriores, porém agora modularizada. 
-		
-		\begin{pycode}
-			import socket
-			import threading
-			import interface 
-			from config import HEADER, PORT, SERVER, FORMAT, DISCONNECT_MESSAGE
-			
-			client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-			conectado = False
-			mensagens = []
-			
-			def conectar():
-			global conectado
-			try:
-			client.connect((SERVER, PORT))
-			conectado = True
-			return True
-			except Exception as e:
-			print(f"Erro ao conectar com o servidor: {e}")
-			conectado = False
-			return False
-			
-			def receber(obter_nickname):
-			global conectado
-			while conectado:
-			try:
-			message = client.recv(1024).decode(FORMAT)
-			if message == 'NICK':
-			nickname = obter_nickname()
-			client.send(nickname.encode(FORMAT))
-			else:
-			mensagens.append(message)
-			except:
-			print("Conexao perdida com o servidor.")
-			fechar_conexao()
-			break
-			
-			def iniciar_receber(obter_nickname):
-			if conectado:
-			thread = threading.Thread(target=receber, args=(obter_nickname,), daemon=True)
-			thread.start()
-			
-			def mandar(mensagem):
-			if not conectado:
-			return
-			try:
-			msg_encoded = mensagem.encode(FORMAT)
-			msg_length = str(len(msg_encoded)).encode(FORMAT)
-			msg_length += b' ' * (HEADER - len(msg_length))
-			client.send(msg_length)
-			client.send(msg_encoded)
-			except Exception as e:
-			print(f"Erro ao enviar mensagem: {e}")
-			
-			def desconectar():
-			if conectado:
-			mandar(DISCONNECT_MESSAGE)
-			fechar_conexao()
-			
-			def fechar_conexao():
-			global conectado
-			conectado = False
-			try:
-			client.close()
-			except:
-			pass
-		\end{pycode}
-		
+
+		Contém a lógica da comunicação do cliente com o servidor, utilizando threads e sockets. A lógica é similar à das versões anteriores, porém agora modularizada.
+
+\begin{pycode}
+import socket
+import threading
+import interface
+from config import HEADER, PORT, SERVER, FORMAT, DISCONNECT_MESSAGE
+
+client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+conectado = False
+mensagens = []
+
+def conectar():
+    global conectado
+    try:
+        client.connect((SERVER, PORT))
+        conectado = True
+        return True
+    except Exception as e:
+        print(f"Erro ao conectar com o servidor: {e}")
+        conectado = False
+        return False
+
+def receber(obter_nickname):
+    global conectado
+    while conectado:
+        try:
+            message = client.recv(1024).decode(FORMAT)
+            if message == 'NICK':
+                nickname = obter_nickname()
+                client.send(nickname.encode(FORMAT))
+            else:
+                mensagens.append(message)
+        except:
+            print("Conexao perdida com o servidor.")
+            fechar_conexao()
+            break
+
+def iniciar_receber(obter_nickname):
+    if conectado:
+        thread = threading.Thread(target=receber, args=(obter_nickname,), daemon=True)
+        thread.start()
+
+def mandar(mensagem):
+    if not conectado:
+        return
+    try:
+        msg_encoded = mensagem.encode(FORMAT)
+        msg_length = str(len(msg_encoded)).encode(FORMAT)
+        msg_length += b' ' * (HEADER - len(msg_length))
+        client.send(msg_length)
+        client.send(msg_encoded)
+    except Exception as e:
+        print(f"Erro ao enviar mensagem: {e}")
+
+def desconectar():
+    if conectado:
+        mandar(DISCONNECT_MESSAGE)
+    fechar_conexao()
+
+def fechar_conexao():
+    global conectado
+    conectado = False
+    try:
+        client.close()
+    except:
+        pass
+\end{pycode}
+
 		\item \textbf{Configurações}
-		
-		O módulo de configurações serve para centralizar todas as inforações vitais da rede do chat. Onde nele é definido o IP do servidor, o padrão para a codificação do texto, porta de comunicação, cabeçalho de envio de informações. A sua separação é importante para em caso de manutenções, troca de servidor por exemplo, fique mais fácil para serem feitas.
-		
-		\begin{pycode}
-			HEADER = 64
-			PORT = 5050
-			SERVER = "localhost"
-			ADDR = (SERVER, PORT)
-			FORMAT = "utf-8"
-			DISCONNECT_MESSAGE = "!DISCONNECT"        
-		\end{pycode}
-		
-		\subsection*{Demostração de como ficou a interface}
-		
-			
-			
-			\begin{figure}[H]
-				\caption{Tela inicial do Chat}
-				\centering
-				\includegraphics[width=0.75\textwidth]{imagens/Tela-1.png}
-				
-			\end{figure}
-				
-			\begin{figure}[H]
-				\caption{Tela após entrar no chat}
-				\centering
-				\includegraphics[width=0.75\textwidth]{imagens/Tela-2.png}
-				
-				
-			\end{figure}
-			
-			
-			\begin{figure}[H]
-				\caption{Exemplo de mensagem enviada}
-				\centering
-				\includegraphics[width=0.75\textwidth]{imagens/Tela-3.png}
-				
-			
-			\end{figure}
-			
 
-			\begin{figure}[H]
-				\caption{Exemplo de conversa e mensagem de saída do chat}
-				\centering
-				\includegraphics[width=0.75\textwidth]{imagens/Tela-4.png}
-				
-				
-			\end{figure}
-			
-		
-		
-		%\cite{kaspersky_trojan}
-		
-		%\cite{mdn_internet}
-		
-	
-		
-		
-		
+		O módulo de configurações serve para centralizar as informações essenciais da rede do chat: o IP do servidor, a porta de comunicação, o padrão de codificação do texto e o tamanho do cabeçalho de envio. Essa separação facilita a manutenção; por exemplo, para trocar o servidor basta alterar este arquivo.
+
+\begin{pycode}
+HEADER = 64
+PORT = 5050
+SERVER = "localhost"
+ADDR = (SERVER, PORT)
+FORMAT = "utf-8"
+DISCONNECT_MESSAGE = "!DISCONNECT"
+\end{pycode}
 	\end{itemize}
-	
 
-\section{Relatório do mês de Outubro e Novembro(FINAL)}
+	\subsection*{Demonstração da interface}
 
-	Nesses últimos dois meses de trabalho intensos, nós nos concentramos em melhorar a experiência do usuario através de alterações pontuais, principalmente, em detalhes da interface. 
-	
-	O que foi feito sequencialmente, envolveu uma série de alterações como: a mudança do kit de cores temas, utilizando cores mais agradaveis aos olhos e padronizadas por sistemas atuais; automatização da quebra de linha ao escrever longas mensagens; a possibilidade da alteração do tamanho da tela de forma em que o sistema adapte seus componentes de acordo com a proporção desejada pelo usuário.
-	
-	Durante a otimização e a implementação de técnicas de \textit{Clean Code}, foi neessário somente a atualização de um modulo, sendo ele, o responsável pela UI (\textit{User Interface - Interface do Usuário}) do software. Segue e nova versão implementada do código:
-	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.75\textwidth]{imagens/Tela-1.png}
+		\caption{Tela inicial do chat}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.75\textwidth]{imagens/Tela-2.png}
+		\caption{Tela após entrar no chat}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.75\textwidth]{imagens/Tela-3.png}
+		\caption{Exemplo de mensagem enviada}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.75\textwidth]{imagens/Tela-4.png}
+		\caption{Exemplo de conversa e mensagem de saída do chat}
+	\end{figure}
+
+
+\section{Relatório dos meses de outubro e novembro (final)}
+
+	Nesses últimos dois meses de trabalho intenso, nós nos concentramos em melhorar a experiência do usuário por meio de alterações pontuais, principalmente em detalhes da interface.
+
+	Foram feitas, em sequência, as seguintes alterações: a troca da paleta de cores por cores mais agradáveis aos olhos, inspiradas em temas escuros de editores atuais; a quebra automática de linha ao escrever mensagens longas; cores diferentes para o nome de cada usuário; e o posicionamento dos elementos calculado a partir das dimensões da janela (\texttt{LARGURA} e \texttt{ALTURA}), de forma que a interface se adapte caso esse tamanho seja alterado.
+
+	Durante essa otimização, aplicando práticas de \textit{Clean Code}, foi necessário atualizar apenas um módulo: o responsável pela UI (\textit{User Interface} --- Interface do Usuário). Segue a nova versão do código:
+
 	\begin{itemize}
-		
+
 	\item Nova versão da interface:
-	
-	
-	\begin{pycode}
-		import pygame
-		
-		FUNDO = (26, 27, 38)
-		TEXTO = (192, 202, 245)
-		SUAVE = (86, 95, 137)
-		DESTAQUE = (122, 162, 247)
-		CORES_NOMES = [
-		(122, 162, 247),
-		(187, 154, 247),
-		(158, 206, 106),
-		(224, 175, 104),
-		(247, 118, 142),
-		(125, 207, 255),
-		]
-		
-		LARGURA, ALTURA = 1000, 700
-		tela = None
-		fonte = None
-		relogio = None
-		altura_linha = 0
-		y_input = 0
-		
-		def inicializar_interface():
-		global tela, fonte, relogio, altura_linha, y_input
-		pygame.init()
-		tela = pygame.display.set_mode((LARGURA, ALTURA))
-		pygame.display.set_caption("WhatsApp 2.0 :D")
-		relogio = pygame.time.Clock()
-		
-		fonte = pygame.font.SysFont("consolas", 24)
-		altura_linha = fonte.get_linesize()
-		y_input = ALTURA - altura_linha - 20
-		
-		def desenhar_centralizado(texto, cor, y):
-		linhas = quebrar_texto(texto, LARGURA - 20)
-		for i, linha in enumerate(linhas):
-		surf = fonte.render(linha, True, cor)
-		x = (LARGURA - surf.get_width()) // 2
-		tela.blit(surf, (x, y + i * altura_linha))
-		return len(linhas)
-		
-		def desenhar_tela_nickname(nickname):
-		tela.fill(FUNDO)
-		
-		y = ALTURA // 2 - 3 * altura_linha
-		
-		desenhar_centralizado("Whatsapp 2.0", DESTAQUE, y)
-		y += 2 * altura_linha
-		
-		desenhar_centralizado("Digite seu nickname:", TEXTO, y)
-		y += altura_linha
-		
-		x_input = max(10, (LARGURA - fonte.size("Digite seu nickname:")[0]) // 2)
-		linhas_input = quebrar_texto(f"> {nickname}", LARGURA - x_input - 10, "> ")
-		for i, linha in enumerate(linhas_input):
-		tela.blit(fonte.render(linha, True, TEXTO), (x_input, y + i * altura_linha))
-		y += len(linhas_input) * altura_linha + altura_linha
-		
-		desenhar_centralizado("Pressione ENTER para continuar", SUAVE, y)
-		
-		pygame.display.flip()
-		
-		def quebrar_texto(texto, largura_max, prefixo=""):
-		corpo = texto[len(prefixo):]
-		linhas = []
-		atual = prefixo
-		sem_palavra = True
-		vazias = 0
-		for palavra in corpo.split(" "):
-		if palavra == "":
-		vazias += 1
-		continue
-		espacos = " " * (vazias + (0 if sem_palavra else 1))
-		vazias = 0
-		candidato = atual + espacos + palavra
-		if fonte.size(candidato)[0] <= largura_max:
-		atual = candidato
-		elif not sem_palavra and fonte.size(palavra)[0] <= largura_max:
-		linhas.append(atual)
-		atual = palavra
-		else:
-		atual += espacos
-		for c in palavra:
-		if fonte.size(atual + c)[0] <= largura_max:
-		atual += c
-		else:
-		linhas.append(atual)
-		atual = c
-		sem_palavra = False
-		atual += " " * (vazias if not sem_palavra else max(vazias - 1, 0))
-		linhas.append(atual)
-		return linhas
-		
-		def cor_do_nome(nome):
-		return CORES_NOMES[sum(ord(c) for c in nome) % len(CORES_NOMES)]
-		
-		def preparar_mensagem(msg, largura_max):
-		if ": " in msg:
-		prefixo = msg.split(": ", 1)[0] + ": "
-		else:
-		prefixo = ""
-		return quebrar_texto(msg, largura_max, prefixo), len(prefixo)
-		
-		def desenhar_mensagem(msg, y, largura_max):
-		linhas, prefixo = preparar_mensagem(msg, largura_max)
-		if prefixo:
-		nome = msg.split(": ", 1)[0]
-		cor_nome, cor_texto = cor_do_nome(nome), TEXTO
-		else:
-		cor_nome, cor_texto = SUAVE, SUAVE
-		for i, linha in enumerate(linhas):
-		x = 10
-		yy = y + i * altura_linha
-		if i == 0 and prefixo:
-		n = min(prefixo, len(linha))
-		parte_nome = fonte.render(linha[:n], True, cor_nome)
-		tela.blit(parte_nome, (x, yy))
-		x += parte_nome.get_width()
-		linha = linha[n:]
-		if linha:
-		tela.blit(fonte.render(linha, True, cor_texto), (x, yy))
-		return len(linhas)
-		
-		def desenhar_tela_chat(lista_mensagens, texto_digitado):
-		tela.fill(FUNDO)
-		largura_max = LARGURA - 20
-		
-		linhas_input = quebrar_texto(f"> {texto_digitado}", largura_max, "> ")
-		y_topo_input = ALTURA - 20 - len(linhas_input) * altura_linha
-		for i, linha in enumerate(linhas_input):
-		yy = y_topo_input + i * altura_linha
-		if i == 0:
-		prompt = fonte.render("> ", True, DESTAQUE)
-		tela.blit(prompt, (10, yy))
-		tela.blit(fonte.render(linha[2:], True, TEXTO), (10 + prompt.get_width(), yy))
-		else:
-		tela.blit(fonte.render(linha, True, TEXTO), (10, yy))
-		
-		pygame.draw.line(tela, SUAVE, (10, y_topo_input - 6), (LARGURA - 10, y_topo_input - 6), 1)
-		
-		y_atual = y_topo_input - 12
-		for msg in reversed(lista_mensagens):
-		n_linhas = len(preparar_mensagem(msg, largura_max)[0])
-		y_atual -= n_linhas * altura_linha
-		desenhar_mensagem(msg, y_atual, largura_max)
-		if y_atual < 0:
-		break
-		
-		pygame.display.flip()
-		
-		def controlar_fps(fps=60):
-		relogio.tick(fps)
-		
-		def encerrar_interface():
-		pygame.quit()
-	\end{pycode}	
-	
-	\item Agora, algumas imagens de como ficou a nova interface, mostrando todas as alterações, de cores, quebra de linha, e centralização independente do tamanho da tela.
+
+\begin{pycode}
+import pygame
+
+FUNDO = (26, 27, 38)
+TEXTO = (192, 202, 245)
+SUAVE = (86, 95, 137)
+DESTAQUE = (122, 162, 247)
+CORES_NOMES = [
+    (122, 162, 247),
+    (187, 154, 247),
+    (158, 206, 106),
+    (224, 175, 104),
+    (247, 118, 142),
+    (125, 207, 255),
+]
+
+LARGURA, ALTURA = 1000, 700
+tela = None
+fonte = None
+relogio = None
+altura_linha = 0
+y_input = 0
+
+def inicializar_interface():
+    global tela, fonte, relogio, altura_linha, y_input
+    pygame.init()
+    tela = pygame.display.set_mode((LARGURA, ALTURA))
+    pygame.display.set_caption("WhatsApp 2.0 :D")
+    relogio = pygame.time.Clock()
+
+    fonte = pygame.font.SysFont("consolas", 24)
+    altura_linha = fonte.get_linesize()
+    y_input = ALTURA - altura_linha - 20
+
+def desenhar_centralizado(texto, cor, y):
+    linhas = quebrar_texto(texto, LARGURA - 20)
+    for i, linha in enumerate(linhas):
+        surf = fonte.render(linha, True, cor)
+        x = (LARGURA - surf.get_width()) // 2
+        tela.blit(surf, (x, y + i * altura_linha))
+    return len(linhas)
+
+def desenhar_tela_nickname(nickname):
+    tela.fill(FUNDO)
+
+    y = ALTURA // 2 - 3 * altura_linha
+
+    desenhar_centralizado("Whatsapp 2.0", DESTAQUE, y)
+    y += 2 * altura_linha
+
+    desenhar_centralizado("Digite seu nickname:", TEXTO, y)
+    y += altura_linha
+
+    x_input = max(10, (LARGURA - fonte.size("Digite seu nickname:")[0]) // 2)
+    linhas_input = quebrar_texto(f"> {nickname}", LARGURA - x_input - 10, "> ")
+    for i, linha in enumerate(linhas_input):
+        tela.blit(fonte.render(linha, True, TEXTO), (x_input, y + i * altura_linha))
+    y += len(linhas_input) * altura_linha + altura_linha
+
+    desenhar_centralizado("Pressione ENTER para continuar", SUAVE, y)
+
+    pygame.display.flip()
+
+def quebrar_texto(texto, largura_max, prefixo=""):
+    corpo = texto[len(prefixo):]
+    linhas = []
+    atual = prefixo
+    sem_palavra = True
+    vazias = 0
+    for palavra in corpo.split(" "):
+        if palavra == "":
+            vazias += 1
+            continue
+        espacos = " " * (vazias + (0 if sem_palavra else 1))
+        vazias = 0
+        candidato = atual + espacos + palavra
+        if fonte.size(candidato)[0] <= largura_max:
+            atual = candidato
+        elif not sem_palavra and fonte.size(palavra)[0] <= largura_max:
+            linhas.append(atual)
+            atual = palavra
+        else:
+            atual += espacos
+            for c in palavra:
+                if fonte.size(atual + c)[0] <= largura_max:
+                    atual += c
+                else:
+                    linhas.append(atual)
+                    atual = c
+        sem_palavra = False
+    atual += " " * (vazias if not sem_palavra else max(vazias - 1, 0))
+    linhas.append(atual)
+    return linhas
+
+def cor_do_nome(nome):
+    return CORES_NOMES[sum(ord(c) for c in nome) % len(CORES_NOMES)]
+
+def preparar_mensagem(msg, largura_max):
+    if ": " in msg:
+        prefixo = msg.split(": ", 1)[0] + ": "
+    else:
+        prefixo = ""
+    return quebrar_texto(msg, largura_max, prefixo), len(prefixo)
+
+def desenhar_mensagem(msg, y, largura_max):
+    linhas, prefixo = preparar_mensagem(msg, largura_max)
+    if prefixo:
+        nome = msg.split(": ", 1)[0]
+        cor_nome, cor_texto = cor_do_nome(nome), TEXTO
+    else:
+        cor_nome, cor_texto = SUAVE, SUAVE
+    for i, linha in enumerate(linhas):
+        x = 10
+        yy = y + i * altura_linha
+        if i == 0 and prefixo:
+            n = min(prefixo, len(linha))
+            parte_nome = fonte.render(linha[:n], True, cor_nome)
+            tela.blit(parte_nome, (x, yy))
+            x += parte_nome.get_width()
+            linha = linha[n:]
+        if linha:
+            tela.blit(fonte.render(linha, True, cor_texto), (x, yy))
+    return len(linhas)
+
+def desenhar_tela_chat(lista_mensagens, texto_digitado):
+    tela.fill(FUNDO)
+    largura_max = LARGURA - 20
+
+    linhas_input = quebrar_texto(f"> {texto_digitado}", largura_max, "> ")
+    y_topo_input = ALTURA - 20 - len(linhas_input) * altura_linha
+    for i, linha in enumerate(linhas_input):
+        yy = y_topo_input + i * altura_linha
+        if i == 0:
+            prompt = fonte.render("> ", True, DESTAQUE)
+            tela.blit(prompt, (10, yy))
+            tela.blit(fonte.render(linha[2:], True, TEXTO), (10 + prompt.get_width(), yy))
+        else:
+            tela.blit(fonte.render(linha, True, TEXTO), (10, yy))
+
+    pygame.draw.line(tela, SUAVE, (10, y_topo_input - 6), (LARGURA - 10, y_topo_input - 6), 1)
+
+    y_atual = y_topo_input - 12
+    for msg in reversed(lista_mensagens):
+        n_linhas = len(preparar_mensagem(msg, largura_max)[0])
+        y_atual -= n_linhas * altura_linha
+        desenhar_mensagem(msg, y_atual, largura_max)
+        if y_atual < 0:
+            break
+
+    pygame.display.flip()
+
+def controlar_fps(fps=60):
+    relogio.tick(fps)
+
+def encerrar_interface():
+    pygame.quit()
+\end{pycode}
+
+	\item A seguir, algumas imagens da nova interface, mostrando as alterações de cores, a quebra de linha e a centralização dos elementos.
+
+	\end{itemize}
 
 		\begin{figure}[H]
-		\caption{Exemplo da nova tela de início do chat}
 		\centering
 		\includegraphics[width=0.75\textwidth]{imagens/Tela-5.png}
+		\caption{Nova tela de início do chat}
 		\end{figure}
-		
+
 		\begin{figure}[H]
-		\caption{Exemplo de quebra de linha antes de enviar a mensagem}
 		\centering
 		\includegraphics[width=0.75\textwidth]{imagens/Tela-6.png}
+		\caption{Quebra de linha antes de enviar a mensagem}
 		\end{figure}
-		
+
 		\begin{figure}[H]
-		\caption{Exemplo de quebra de linha depois de enviar a mensagem}
 		\centering
 		\includegraphics[width=0.75\textwidth]{imagens/Tela-7.png}
+		\caption{Quebra de linha depois de enviar a mensagem}
 		\end{figure}
-		
+
 		\begin{figure}[H]
-		\caption{Exemplo das cores diferentes de cada usuário}
 		\centering
 		\includegraphics[width=0.75\textwidth]{imagens/Tela-8.png}
+		\caption{Cores diferentes para cada usuário}
 		\end{figure}
 
-	\end{itemize}
-	
-	
-	
-	
+
 \section{Considerações Finais}
 
-	O que pode ser dito sobre esse projeto é que ele amadureceu junto com seus membros. No começo do ano, eramos apenas calouros inexperientes querendo conhecer mais sobre os campos da computação, e o que de fato aconteceu foi que o IEEE fomentou nossa curisosiade e abriu portas para valorização dos nossos interesses.
-	
-	Introdutoriamente, começamos com pesquisas de interesse, e por afinidade nos reunimos em torno de temas como criptografia e cybersegurança. As pesquisas iniciais apenas serviam para nós descobrimos como funciona a comunicação via internet, com portas de ip, migração de dados e como funcionam os principais tipos de vírus. Após um ou dois meses de preparação, foi dada largada para a confecção de um chat TCP, onde nele, nós aplicamos parte de nosso conhecimento adquirido em comunicação via wifi.
-	
-	Sendo assim, em uma versão mais inicial, apresentamos nosso chat na feira de profissoes da UEL. No quesito da funcionalidade, essa versão já é muito similar a atual, porém ela ainda deixava a desejar na interface, no caso ele não tinha, as mensagens entre computadores eram mostradas pelo terminal de onde o código era rodado.
-	
-	Já no segundo semestre, por ele ser mais puxado, o projeto acabou por ter seu ritmo de progresso diminuido, porém, foi sim feita uma interface e a modularização do código para nosso chat. Essa interface, foi programada em pygames, teve uma versão mais inicial, com cores e aparencências que não agradavam a todos. Por conta disso, uma versão final, a atual versão do código, foi produzida, com visual mais bonito e agradavél aos olhos com quebra de linhas e centralização das informações independente do tamanho da tela.
-	
-	
-	Em suma, esse foi nosso projeto, que apesar de simples, nos ajudou muito a aprender e melhorarmos nossas práticas de estudo, além de expandir nosso conhecimento e aumentar nossa capacidade de resolver problemas e lidar com situações adversas. Por fim, gostaria de agradecer a todos os membros, a diretoria e a todos que nos apoiaram e acreditaram na nossa ideia.
-	
+	O que pode ser dito sobre esse projeto é que ele amadureceu junto com seus membros. No começo do ano, éramos apenas calouros inexperientes querendo conhecer mais sobre os campos da computação, e o que de fato aconteceu foi que o IEEE fomentou nossa curiosidade e abriu portas para valorização dos nossos interesses.
+
+	Inicialmente, começamos com pesquisas de interesse e, por afinidade, nos reunimos em torno de temas como criptografia e cibersegurança. As pesquisas iniciais serviram para descobrirmos como funciona a comunicação via internet, com endereços IP, portas e migração de dados, e como funcionam os principais tipos de vírus. Após um ou dois meses de preparação, foi dada a largada para a confecção de um chat TCP, no qual aplicamos parte do conhecimento adquirido sobre comunicação em rede.
+
+	Em uma versão mais inicial, apresentamos nosso chat na Feira de Profissões da UEL. Em termos de funcionalidade, essa versão já era muito similar à atual, porém ainda não possuía interface gráfica: as mensagens entre computadores eram mostradas no terminal onde o código era executado.
+
+	Já no segundo semestre, por ser mais puxado, o projeto teve seu ritmo de progresso diminuído; ainda assim, foram feitas a interface gráfica e a modularização do código do chat. A interface, programada em Pygame, teve uma versão inicial com cores e aparência que não agradavam a todos. Por conta disso, foi produzida uma versão final, a atual, com visual mais bonito e agradável aos olhos, quebra de linhas e centralização das informações.
+
+	Em suma, esse foi nosso projeto, que, apesar de simples, nos ajudou muito a aprender e a melhorar nossas práticas de estudo, além de expandir nosso conhecimento e aumentar nossa capacidade de resolver problemas e lidar com situações adversas. Por fim, gostaria de agradecer a todos os membros, à diretoria e a todos que nos apoiaram e acreditaram na nossa ideia.
+
 	Obrigado pela atenção.
-	
+
 	Membros: Daniel Paludetto, Marcos Roberto, Rodrigo Yukio, Enzo Camilo, Diogo Otávio e Gabriel Henrique.
 
