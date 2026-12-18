@@ -1,5 +1,49 @@
 \section{Introdução}
 \label{sec:introducao}
 
-\lipsum[1-2]
+Este relatório registra o desenvolvimento de um \textbf{aplicativo para celular que ajuda estudantes universitários a organizar o semestre}. O projeto foi feito em 2026 por um grupo de veteranos do Ramo Estudantil IEEE da Universidade Estadual de Londrina (UEL).
 
+\subsection{O problema}
+
+Durante o semestre, o estudante precisa acompanhar ao mesmo tempo faltas, notas, provas, trabalhos e prazos de várias disciplinas. Normalmente essas informações ficam espalhadas entre anotações, planilhas e aplicativos genéricos, o que leva a esquecer datas e até a ultrapassar o limite de faltas sem perceber. O aplicativo reúne tudo isso em um só lugar.
+
+\subsection{O que o aplicativo faz}
+
+\begin{itemize}
+    \item \textbf{login e cadastro}, para que cada usuário veja apenas os próprios dados;
+    \item \textbf{disciplinas}, exibidas em cartões coloridos com o total de faltas e a próxima avaliação;
+    \item \textbf{controle de faltas} por disciplina;
+    \item \textbf{avaliações}, com peso e nota, e cálculo automático da média ponderada;
+    \item \textbf{tarefas} (lista de afazeres) com prazo e marcação de concluída;
+    \item \textbf{calendário}, que reúne em ordem cronológica as datas de provas e os prazos de tarefas;
+    \item \textbf{anotações} por disciplina;
+    \item um \textbf{painel inicial} (\emph{dashboard}) com o resumo de faltas, a próxima avaliação e as tarefas pendentes.
+\end{itemize}
+
+\subsection{Como o sistema é dividido}
+
+O sistema tem duas partes que conversam pela internet (ver glossário na Seção~\ref{sec:glossario}):
+\begin{itemize}
+    \item o \textbf{backend}, um servidor feito em Python com Django, que guarda os dados no banco de dados e os disponibiliza por uma API;
+    \item o \textbf{frontend}, o aplicativo de celular feito em React Native, que mostra as telas e busca e envia os dados ao backend.
+\end{itemize}
+As duas partes ficam no mesmo repositório do GitHub, nas pastas \texttt{backend} e \texttt{frontend}.
+
+\subsection{Equipe}
+
+\begin{itemize}
+    \item \textbf{Frontend:} Julio Cesar da Silva Santos, Nicolas Fenato e Laura Brenny Martins;
+    \item \textbf{Backend:} Rafael Pinheiro e Eduardo Trautwein.
+\end{itemize}
+O projeto foi liderado por Laura Brenny Martins.
+
+\subsection{Como ler este relatório}
+
+\begin{itemize}
+    \item A Seção~\ref{sec:glossario} explica os termos técnicos.
+    \item A Seção~\ref{sec:arquitetura} mostra como o sistema está organizado e quais dados ele guarda.
+    \item As Seções~\ref{sec:maio} a \ref{sec:outnov} contam o que foi feito em cada etapa.
+    \item As Seções~\ref{sec:situacao} e \ref{sec:rodar} resumem o estado final e explicam como rodar o projeto.
+\end{itemize}
+
+\newpage
