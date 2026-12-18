@@ -1,55 +1,47 @@
-\newpage
-\section {Relatório de Novembro}
+\section{Novembro: protótipo final}
+\label{sec:novembro}
 
-\subsection{Propostas para o mês:}
+\subsection{Propostas para o mês}
 \begin{enumerate}
-    \item Balanceamento do jogo: 
-    \begin{itemize}
-        \item Observar os principais desafios enfrentados pelo jogador.
-        \item Balancear o jogo com base do que foi observado, alterando cartas ou mecânicas problemáticas.
-    \end{itemize}
-
-    \item Adição de mecânicas: 
-    \begin{itemize}
-        \item Incluir novas mecânicas interessantes para o jogo, mantendo seu equilíbrio de dificuldade (por exemplo, adicionar habilidades especiais para as cartas). 
-        \item Criar novos tipos de cartas, diferente das criaturas. 
-    \end{itemize}
-
-    \item Estilização: 
-    \begin{itemize}
-        \item Adicionar novas artes para o \textit{background} dos menus e estágios. 
-        \item Incluir efeitos visuais para as ações do jogador.
-    \end{itemize}
+    \item Balanceamento: observar as dificuldades dos jogadores e ajustar cartas ou mecânicas problemáticas.
+    \item Novas mecânicas: habilidades especiais para as cartas e tipos de carta além das criaturas.
+    \item Estilização: novos fundos para menus e fases e efeitos visuais para as ações do jogador.
 \end{enumerate}
 
-\subsection{Atividades Realizadas:}
+\subsection{Atividades realizadas}
 
-\subsubsection{Interface do jogo e efeitos visuais}
+\subsubsection{Interface e animações}
 
-Durante o mês, a interface do menu principal e do campo foram criadas e já estão rodando, selecionando aleatoriamente as cartas iniciais de cada jogador (como já haviam sido feitas anteriormente). As cartas já aparecem no campo, como também as animações de mover a carta e atacar com a carta estão funcionando.
+Por causa das provas e trabalhos e da saída de parte dos integrantes, nem todas as metas foram cumpridas, e o escopo foi novamente reduzido para que houvesse um protótipo até o fim do ano.
 
-Por conta das provas e trabalhos, bem como a saída de parte dos integrantes desse projeto, alguns planos acabaram atrasando e nem todas as metas iniciais foram compridas. Por conta disso, foi necessário fechar o escopo para que um protótipo pudesse ser feito até o fim do ano. 
+O protótipo tem três telas:
+\begin{itemize}
+    \item o \textbf{menu inicial}, com as opções \emph{Start} (começar o jogo) e \emph{Testes} (Figura~\ref{fig:menu});
+    \item a \textbf{tela de testes}, usada para conferir as animações das cartas (Figura~\ref{fig:testes});
+    \item a \textbf{tela de campo}, onde a partida acontece (Figura~\ref{fig:campo-jogo}). Ao começar, os baralhos são carregados em ordem aleatória, como em um jogo de cartas tradicional, e as cartas iniciais de cada jogador são sorteadas e aparecem no campo. As animações de mover a carta e de atacar já funcionam.
+\end{itemize}
 
-Quando o jogo abre, tem-se um menu com a opção para teste das animações e um para começar o jogo, que carrega os \textit{decks} numa ordem de cartas aleatória (como num TCG convencional). Ambas as telas podem ser visualizadas logo a baixo sendo o menu, tela de testes de animação e tela de campo \textit{in game}, respectivamente.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{print_tela_inicial.png}
+    \includegraphics[width=0.8\textwidth]{print_tela_inicial.png}
     \caption{Menu inicial.}
+    \label{fig:menu}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{print_tela_de_testes.png}
-    \caption{Tela de testes de animações.}
+    \includegraphics[width=0.6\textwidth]{print_tela_de_testes.png}
+    \caption{Tela de testes das animações.}
+    \label{fig:testes}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{print_tela_ingame.png}
-    \caption{Tela do campo \textit{in game}.}
+    \includegraphics[width=0.8\textwidth]{print_tela_ingame.png}
+    \caption{Tela de campo durante a partida.}
+    \label{fig:campo-jogo}
 \end{figure}
 
-\subsubsection{Mais design de cartas}
+\subsubsection{Mais cartas}
 
-Para esse protótipo final, mais cartas foram finalizadas com as artes já prontas e funcionando nos testes. Não foi possível finalizar todas as mais de 20 ideias de cardas idealizadas do repositório, mas grande parte delas estão prontas para esse último protótipo. 
+Mais cartas foram finalizadas, com artes prontas e funcionando nos testes. Nem todas as mais de 20 ideias registradas no repositório de cartas puderam ser concluídas, mas boa parte delas está pronta para este protótipo.

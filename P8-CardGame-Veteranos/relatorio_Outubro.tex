@@ -1,51 +1,49 @@
-\newpage
-\section {Relatório de Outubro}
+\section{Outubro: redução do escopo e baralho}
+\label{sec:outubro}
 
-\subsection{Propostas para o mês:}
+\subsection{Propostas para o mês}
 \begin{enumerate}
-    \item Adicionar customização:
-    \begin{itemize}
-        \item Criar um menu para montagem de decks (baralhos).
-        \item Adicionar mais cartas, o suficiente para criar mais de um baralho totalmente diferente uns dos outros.
-    \end{itemize}
-
-    \item Personalização \textit{in game}: 
-    \begin{itemize}
-        \item Incluir estágios/fases novas para o jogo, com novos desafios e oponentes.
-        \item Adicionar um método para adquirir novas cartas conforme completa desafios e vence adversários. 
-    \end{itemize}
+    \item Personalização: menu para montar baralhos e cartas suficientes para mais de um baralho diferente.
+    \item Progressão: novas fases com novos desafios e oponentes, e uma forma de ganhar cartas ao vencer.
 \end{enumerate}
 
-\subsection{Atividades Realizadas:}
+\subsection{Atividades realizadas}
 
-\subsubsection{Jogador e criação do baralho}
+\subsubsection{Redução do escopo}
 
-Durante esse mês, foi decidido que seria melhor fechar um pouco mais o escopo. Algumas \textit{features} não poderiam ser entregues até o fim do ano, então a meta se tornou completar o básico para uma partida do jogo. Visto isso, a classe jogador foi implementada com as principais funções de compra, criação de \textit{deck} a partir de um arquivo json e funções secundárias de \textit{getters}, \textit{setters} e liberar memória. 
+A equipe percebeu que algumas funcionalidades não poderiam ser entregues até o fim do ano e decidiu reduzir o escopo: a nova meta passou a ser ter o básico para uma partida completa. As propostas de personalização e progressão ficaram para depois.
 
-\begin{figure}[htbp]
+\subsubsection{Jogador e baralho}
+
+A estrutura do jogador foi ampliada: além da vida, ela passou a guardar a \textbf{mão} (cartas que o jogador está segurando) e o \textbf{baralho}, ambos como listas (Figura~\ref{fig:jogador}). Foram implementadas as funções principais de comprar carta e de montar o baralho a partir de um arquivo JSON (Figura~\ref{fig:jogador-f1}), além de funções secundárias de leitura, alteração e liberação de memória (Figura~\ref{fig:jogador-f2}).
+
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{jogador-estrutura.png}
-    \caption{Estrutura da classe jogador.}
+    \includegraphics[width=0.3\textwidth]{jogador-estrutura.png}
+    \caption{Nova estrutura do jogador.}
+    \label{fig:jogador}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{jogador-funcoes1.png}
-    \caption{Funções principais.}
+    \includegraphics[width=0.8\textwidth]{jogador-funcoes1.png}
+    \caption{Funções principais do jogador.}
+    \label{fig:jogador-f1}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{jogador-funcoes2.png}
-    \caption{Funções secundárias.}
+    \includegraphics[width=0.8\textwidth]{jogador-funcoes2.png}
+    \caption{Funções secundárias do jogador.}
+    \label{fig:jogador-f2}
 \end{figure}
 
-Como o baralho está sendo carregado de um arquivo json, isso facilita na hora de inserir novas cartas já que basta adicioná-las ao arquivo, sem precisar mexer diretamente no código. Assim, o jogo ganha um aspecto mais profissional, visto que os baralhos em jogos de alto orçamento também ficam gravados de forma persistente. Já a mão do jogador é uma lista contendo todas as cartas fora do baralho e do campo (ou seja, que o jogador segura no momento), possibilitando suas jogadas que ainda serão implementadas.   
+Carregar o baralho de um arquivo JSON tem uma vantagem importante: para incluir uma carta nova basta acrescentá-la ao arquivo, sem mexer no código. É a mesma estratégia usada em jogos comerciais, que guardam os dados das cartas separados da lógica.
 
 \subsubsection{Design das cartas}
 
-Mais ideias estão sendo adicionadas ao repositório de cartas, surgindo mais ideias conforme o projeto avança. Atualmente, três cartas estão prontas aguardando apenas a injeção para dentro do jogo enquanto outras ainda estão sendo desenvolvidas, espera-se que logo entrem para o projeto totalizando ao menos 10 cartas até o fim do ano. 
+Novas ideias de cartas continuaram sendo registradas. Três cartas estavam prontas, aguardando apenas a inclusão no jogo, e outras estavam em produção, com a meta de chegar a pelo menos 10 cartas até o fim do ano.
 
 \subsubsection{Metas futuras}
 
-Com o fechamento do escopo, a grupo agora caminha para terminar as implementações essenciais para o funcionamento da partida, como mencionado anteriormente. No mês de novembro, é esperado que pelo menos uma partida esteja funcionando corretamente, com as jogadas do oponente e do \textit{player}.
+Com o escopo reduzido, a meta para novembro é ter pelo menos uma partida funcionando corretamente, com as jogadas do jogador e do oponente.

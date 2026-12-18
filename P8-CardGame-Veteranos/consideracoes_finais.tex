@@ -1,3 +1,36 @@
-\newpage
-\section {Considerações Finais}
+\section{Situação final e considerações}
+\label{sec:final}
 
+\begin{table}[H]
+\centering
+\begin{tabular}{p{7cm}p{7.5cm}}
+\toprule
+\textbf{Parte do jogo} & \textbf{Situação} \\
+\midrule
+Regras, tema e documentação & Concluído \\
+Menu inicial e tela de testes & Concluído \\
+Campo com cartas sorteadas de cada jogador & Concluído \\
+Animações de mover e atacar & Concluído \\
+Baralho carregado de arquivo JSON & Concluído \\
+Artes das cartas & Parcial (várias prontas, das mais de 20 idealizadas) \\
+Partida completa com jogadas do oponente & Em andamento \\
+Balanceamento, habilidades especiais e novos tipos de carta & Não iniciado \\
+Montagem de baralhos, fases e recompensas & Fora do escopo final \\
+\bottomrule
+\end{tabular}
+\caption{Situação final do projeto.}
+\end{table}
+
+O projeto passou por todas as etapas de um desenvolvimento de jogo: definição de regras, escolha de tecnologia, estudo, planejamento com diagramas e Kanban, programação e arte. A redução do escopo em outubro e novembro foi uma decisão importante para garantir a entrega de um protótipo funcional, mesmo com a saída de parte da equipe e a carga da graduação.
+
+\subsection{Próximos passos}
+
+Para quem quiser continuar, a sugestão é seguir nesta ordem:
+\begin{enumerate}
+    \item completar uma partida inteira: turnos do jogador, ataques ao fim do turno, cartas da reserva do oponente descendo para o campo e fim de jogo quando a vida chega a zero;
+    \item incluir no arquivo JSON as cartas já desenhadas;
+    \item testar com outras pessoas e balancear os atributos das cartas;
+    \item só então retomar as ideias deixadas de lado: habilidades especiais, novos tipos de carta, montagem de baralhos e fases.
+\end{enumerate}
+
+Para compilar e rodar o jogo, é preciso ter um compilador C e a Raylib instalados; o passo a passo está no README do repositório.

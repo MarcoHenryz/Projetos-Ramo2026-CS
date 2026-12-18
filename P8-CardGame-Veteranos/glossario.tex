@@ -1,0 +1,18 @@
+\section{Glossário}
+\label{sec:glossario}
+
+\begin{description}
+    \item[TCG] Sigla de \emph{Trading Card Game}: jogo de cartas colecionáveis, em que cada jogador monta o próprio baralho.
+    \item[Deck] O baralho de um jogador. A \emph{mão} são as cartas que o jogador está segurando no momento, e o \emph{campo} (ou tabuleiro) é onde as cartas são colocadas em jogo.
+    \item[Raylib] Biblioteca gratuita em C para criar jogos. Oferece funções prontas para abrir janelas, desenhar imagens e formas, tocar sons e ler teclado e mouse, sem a complexidade de uma \emph{engine} completa.
+    \item[Game loop] O laço principal de todo jogo. A cada repetição ele lê as entradas do jogador, atualiza a lógica do jogo e desenha a tela.
+    \item[FPS] Quadros por segundo: quantas vezes por segundo a tela é redesenhada. 60 FPS é o padrão da maioria dos jogos.
+    \item[Pixel art] Estilo de arte digital desenhada ponto a ponto (pixel a pixel), típico dos jogos antigos. O Aseprite e o Piskel são programas para criar esse tipo de arte.
+    \item[Struct] Em C, um ``registro'' que agrupa vários dados relacionados, como o ataque, a vida e a posição de uma carta.
+    \item[TAD (tipo abstrato de dados)] Forma de organizar o código em que os detalhes de uma estrutura ficam escondidos dentro de um arquivo \texttt{.c}, e o resto do programa só a manipula por meio de funções. No projeto, \texttt{Carta} e \texttt{Jogador} são declarados como ponteiros genéricos (\texttt{void*}) e acessados por funções como \texttt{getAtk} e \texttt{setVida}.
+    \item[Getters e setters] Funções que leem (\emph{get}) ou alteram (\emph{set}) um dado de uma estrutura.
+    \item[JSON] Formato de texto para guardar dados organizados. O jogo carrega os baralhos de um arquivo JSON.
+    \item[IA do oponente] O conjunto de regras que decide as jogadas do adversário controlado pelo computador.
+    \item[Kanban] Quadro de tarefas dividido em colunas (por exemplo: a fazer, fazendo, feito), usado para organizar o trabalho da equipe.
+    \item[Placeholder] Elemento provisório (imagem, tela ou texto) usado até que a versão definitiva fique pronta.
+\end{description}

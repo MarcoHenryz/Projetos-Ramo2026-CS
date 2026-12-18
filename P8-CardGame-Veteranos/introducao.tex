@@ -1,5 +1,33 @@
 \section{Introdução}
 \label{sec:introducao}
-     
-\lipsum[1-2]
 
+Este relatório registra o desenvolvimento do \textbf{Trading Comp Game} (chamado no jogo de \emph{CompCardGame}), um jogo eletrônico de cartas criado em 2026 por um grupo de veteranos do Ramo Estudantil IEEE da Universidade Estadual de Londrina (UEL).
+
+\subsection{A ideia do jogo}
+
+O projeto se inspira nos jogos de cartas colecionáveis clássicos, em que dois jogadores se enfrentam usando seus próprios baralhos, e cada carta tem uma arte e um efeito diferentes. No Trading Comp Game:
+\begin{itemize}
+    \item cada jogador começa com uma quantidade de \textbf{pontos de vida}; vence quem zerar os pontos do adversário;
+    \item as cartas são \textbf{criaturas}, com ataque, vida e custo;
+    \item as cartas são colocadas em espaços de um \textbf{tabuleiro} e, ao fim do turno, atacam a posição à sua frente: a carta inimiga, se houver, ou diretamente o oponente, se o espaço estiver vazio;
+    \item o adversário é controlado pelo computador.
+\end{itemize}
+Por ser um jogo eletrônico, ele permite mecânicas e animações que seriam difíceis em um jogo de cartas físico.
+
+\subsection{Tecnologias}
+
+O jogo foi programado em \textbf{linguagem C} com a biblioteca \textbf{Raylib}, e as artes foram feitas em \emph{pixel art} com o \textbf{Aseprite} e o \textbf{Piskel}. O planejamento usou diagramas e um quadro \textbf{Kanban}, seguindo práticas de engenharia de software.
+
+\subsection{Resultado}
+
+Ao final, o grupo entregou um \textbf{protótipo} jogável em parte: o menu principal, a tela de campo com as cartas sorteadas de cada jogador e as animações de mover e atacar estão funcionando, e várias cartas foram desenhadas. Durante o projeto o escopo precisou ser reduzido, por causa das provas e trabalhos da graduação e da saída de parte dos integrantes. A Seção~\ref{sec:final} resume o que ficou pronto e o que falta.
+
+\subsection{Equipe}
+
+O projeto foi liderado por Waldemar Serafim Neto, com Aluisio de Oliveira Barbosa, Andre Felipe Ijiri Ribeiro, Caio Sweiver de Carvalho, Eduardo Fernandes Lanza, João Vitor dos Santos, Marco Antônio Cottorello Henry e Nicolas Henrique de Oliveira. Caio e Eduardo trabalharam nas artes das cartas.
+
+\subsection{Como ler este relatório}
+
+A Seção~\ref{sec:glossario} explica os termos técnicos. As seções seguintes contam, mês a mês, o que foi proposto e o que foi realizado, de maio a novembro (em julho, período de férias, não houve atividades). A última seção resume a situação final e sugere próximos passos.
+
+\newpage

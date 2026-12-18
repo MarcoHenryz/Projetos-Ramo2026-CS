@@ -1,108 +1,106 @@
-\newpage
-\section {Relatório de Setembro}
+\section{Setembro: oponente e estruturas do jogo}
+\label{sec:setembro}
 
-\subsection{Propostas para o mês:}
+\subsection{Propostas para o mês}
 \begin{enumerate}
-    \item Definição do oponente:
-    \begin{itemize}
-        \item Estudar e compreender o funcionamento das IAs.
-        \item Definir as ações disponíveis para o oponente do jogador (por exemplo, se irá seguir as mesmas regras e limitações do player).
-        \item Planejar como será seu baralho (se houver).
-        \item Medir a dificuldade.
-    \end{itemize}
-
-    \item Programar a inteligência artificial:
-    \begin{itemize}
-        \item Programar sua racionalidade e decisões.
-        \item Implementar sua interação com as cartas e com o jogador.
-        \item Fazê-lo reagir às jogadas e mudanças de campo, tentando maximizar suas jogadas. 
-    \end{itemize}
+    \item Definir o oponente controlado pelo computador: estudar como funcionam IAs de jogos, decidir quais ações ele pode fazer (se segue as mesmas regras do jogador), planejar seu baralho e medir a dificuldade.
+    \item Programar a IA: suas decisões, sua interação com as cartas e com o jogador e sua reação às mudanças no campo.
 \end{enumerate}
 
-\subsection{Atividades Realizadas:}
+\subsection{Atividades realizadas}
 
-\subsubsection{Definição do Oponente}
+\subsubsection{Como o oponente funciona}
 
-Após algumas discussões, foi decidido o funcionamento da IA que controlará o oponente do jogador. Ela terá um campo extra de "\textit{background}", onde ficará as cartas que serão jogadas após liberar espaço em seu campo. Por exemplo, num campo 3x4 onde a primeira fileira (mais à baixo) é o campo do jogador, a do meio é as cartas "ativas" da IA (cartas nas quais ela pode agir) e a fileira de cima são as próximas jogadas da IA, que entrarão na fileira do meio assim que o espaço for liberado. Essa mecânica mais simples de oponente baseado em Inscryption é uma boa porta de entrada, mesmo que ainda não tenha uma racionalidade bem definida mas que pode ser aprimorada futuramente. 
+Foi definido que o oponente terá uma fileira extra no campo, de ``reserva'', onde ficam as cartas que ele jogará em seguida. Em um campo de 3 fileiras:
+\begin{itemize}
+    \item a fileira de baixo é a do jogador;
+    \item a do meio é a das cartas ativas do oponente, que atacam e recebem ataques;
+    \item a de cima é a reserva do oponente: suas próximas jogadas, que descem para a fileira do meio assim que um espaço fica livre.
+\end{itemize}
+Essa mecânica, inspirada no jogo \emph{Inscryption}, é simples de implementar e mostra ao jogador o que vem a seguir. Ela ainda não tem uma estratégia sofisticada, mas pode ser aprimorada no futuro.
 
-\subsubsection{Andamento do Código}
+\subsubsection{Estruturas do código}
 
-O campo, como uma das partes mais importantes do jogo, está progredindo junto com alguns modelos iniciais para teste das entidades de carta e jogador. Sua estrutura inicial foi definida bem como alguimas funções principais e secundárias, como demonstrado a baixo.
+O campo, uma das partes mais importantes do jogo, começou a ser programado junto com versões iniciais da carta e do jogador, usadas para testá-lo. O código segue a ideia de tipo abstrato de dados (ver glossário): cada estrutura tem um arquivo de cabeçalho com as funções que o resto do programa pode usar.
 
-\begin{figure}[htbp]
+\textbf{Campo:} guarda um vetor de ponteiros para as cartas em jogo, o tamanho atual e a capacidade máxima (Figura~\ref{fig:campo}). As funções principais (Figuras~\ref{fig:campo-f1} a \ref{fig:campo-f3}) incluem \texttt{atacarCartas}, que faz cada carta atacar a que está à sua frente; \texttt{moverCartas}, que avança as cartas uma posição; e \texttt{liberarCampo}, que devolve a memória usada ao sistema. Entre as funções secundárias está \texttt{printCampo}, que mostra o estado do campo no terminal para depuração.
+
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{estrutura-campo.png}
+    \includegraphics[width=\textwidth]{estrutura-campo.png}
     \caption{Estrutura do campo.}
+    \label{fig:campo}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{print2.png}
-    \caption{Funções principais.}
+    \includegraphics[width=0.85\textwidth]{print2.png}
+    \caption{Funções principais do campo.}
+    \label{fig:campo-f1}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{print3.png}
-    \caption{Funções principais e secundárias.}
+    \includegraphics[width=0.85\textwidth]{print3.png}
+    \caption{Funções principais e secundárias do campo.}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{print4.png}
-    \caption{Mais funções secundárias.}
+    \includegraphics[width=0.85\textwidth]{print4.png}
+    \caption{Mais funções secundárias do campo.}
+    \label{fig:campo-f3}
 \end{figure}
 
-\newpage
+\textbf{Carta:} guarda identificador, nome, ataque, vida, posição no campo e um indicador (\texttt{playerFlag}) que diz se a carta é do jogador ou do oponente (Figura~\ref{fig:carta}). As funções permitem criar a carta e ler ou alterar cada atributo (Figura~\ref{fig:carta-f}).
 
-Como mencionado, algumas implementações para teste do campo foram feitas nos arquivos das cartas e jogador, como mostrado a baixo.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{estrutura-carta.png}
+    \includegraphics[width=0.3\textwidth]{estrutura-carta.png}
     \caption{Estrutura da carta.}
+    \label{fig:carta}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{print5.png}
+    \includegraphics[width=0.6\textwidth]{print5.png}
     \caption{Funções iniciais da carta.}
+    \label{fig:carta-f}
 \end{figure}
 
-\begin{figure}[htbp]
+\textbf{Jogador:} nesta primeira versão, guarda apenas os pontos de vida, com funções para criar o jogador e ler ou alterar sua vida.
+
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{estrutura-jogador.png}
+    \includegraphics[width=0.3\textwidth]{estrutura-jogador.png}
     \caption{Estrutura do jogador.}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1.0\textwidth]{print6.png}
+    \includegraphics[width=0.6\textwidth]{print6.png}
     \caption{Funções iniciais do jogador.}
 \end{figure}
 
-\newpage
+\subsubsection{Arte das cartas e menu}
 
-\subsubsection{Temática e Arte das cartas}
+Novas artes de cartas começaram a ser feitas com base em um modelo apresentado em reunião (Figura~\ref{fig:modelo-carta}), que serve de guia para o estilo de arte e para a posição das informações na carta. O tema visual do jogo foi definido como ``espaço'' ou ``astral''.
 
-Mais artes das cartas estão sendo desenvolvidas, baseadas no modelo apresentado em reunião (figura a baixo). Tal modelo será um guia para as novas artes, demonstrando como deverá ser o estilo de arte bem como as informações da carta em sua imagem. Além disso, a temática do jogo para determinar seu estilo visual foi definido como "espaço", ou "astral".
-
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{carta-peixes.jpg}
-    \caption{Exemplo do modelo e arte das cartas.}
+    \includegraphics[width=0.4\textwidth]{carta-peixes.jpg}
+    \caption{Modelo de arte das cartas.}
+    \label{fig:modelo-carta}
 \end{figure}
 
-\newpage
+Também foi criada uma versão provisória do menu principal, com o nome do jogo estilizado e fundo em \emph{pixel art}.
 
-Um \textit{placeholder} inicial para o menu principal também foi criado, com o nome do projeto estilizado e com fundo também pixelado.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{tela-de-menu.png}
-    \caption{Tela inicial de menu.}
+    \includegraphics[width=0.6\textwidth]{tela-de-menu.png}
+    \caption{Versão provisória da tela de menu.}
 \end{figure}
 
 \subsubsection{Metas futuras}
 
-Mesmo não tendo completado todas as metas, o jogo ainda está tomando forma e logo será jogável, sendo o próximo objetivo para o mês de Outubro. Também é esperado que novas cartas sejam feitas, para dar mais variedade no jogo e que elas sejam já funcionais nesse mês. 
+Nem todas as metas foram cumpridas, mas o jogo está tomando forma. O objetivo para outubro é deixá-lo jogável, com novas cartas já funcionando.

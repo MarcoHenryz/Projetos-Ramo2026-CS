@@ -1,33 +1,44 @@
-\section{Relatório de Maio}
+\section{Maio: regras, tema e tecnologia}
+\label{sec:maio}
 
-\subsection{Propostas para o Mês:}
+\subsection{Propostas para o mês}
 \begin{enumerate}
-    \item Criar as principais regras e mecânicas para o jogo, incluindo:
+    \item Criar as principais regras e mecânicas do jogo:
     \begin{itemize}
-        \item Condição de vitória;
-        \item Atributos e comportamentos de cada carta e como elas se relacionam com o tabuleiro;
-        \item Ações disponíveis para o jogador, que dão andamento para a partida.
+        \item condição de vitória;
+        \item atributos e comportamento de cada carta e sua relação com o tabuleiro;
+        \item ações disponíveis para o jogador, que fazem a partida avançar.
     \end{itemize}
-    \item Definir a temática, tanto na arte das cartas quanto no \textit{layout} do jogo. 
-    \item Estabelecer qual engine/linguagem será usada para o projeto.
+    \item Definir a temática, tanto da arte das cartas quanto do visual do jogo.
+    \item Escolher a \emph{engine} ou linguagem do projeto.
 \end{enumerate}
 
-\subsection{Atividades realizadas:}
+\subsection{Atividades realizadas}
 
-\subsubsection{Definição das regras principais}
+\subsubsection{Regras principais}
 
-Após reuniões e estudos à respeito do sistema de regras, as mecânicas básicas foram definidas entre os membros. Como visto anteriormente, a ideia é ser um jogo de cartas inspirado nos card games clássicos. Então, a condição de vitória estabelecida é simples: cada jogador terá um total de pontos de vida e o objetivo é reduzir os pontos do oponente para zero, assim ganhando a partida. 
+Depois de reuniões e estudos sobre sistemas de regras, a equipe definiu as mecânicas básicas, inspiradas nos jogos de cartas clássicos.
 
-Com relação às cartas, cada uma terá atributos e arte única. Essas cartas representam criaturas, tendo pontos de ataque, vida e custo. O ataque representa a quantidade de dano causado nos pontos de vida de uma outra carta ou de um jogador. Já a vida representa a saúde da criatura, que caso seja reduzido à zero, a carta é retirada de campo. Por fim, o custo diz respeito ao "sacríficio" para colocá-la no campo, ou seja, quanto mais forte a carta mais custosa ela será. Essas mecânicas são essenciais para manter o equilíbrio e dar mais personalidade ao jogo, e estão sujeitas a mudanças futuras.
+\textbf{Condição de vitória:} cada jogador tem um total de pontos de vida, e vence quem reduzir os pontos do oponente a zero.
 
-O tabuleiro do jogo é outro elemento fundamental, sendo o local onde as cartas serão posicionadas. Cada jogador terá um campo no tabuleiro com um número fixo de espaços, no qual apenas uma carta pode ser posicionada nesse espaço por vez. Com o decorrer do projeto, outros espaços no campo podem ser criados para suprir necessidades extras ou para complementar o jogo com mais mecânicas e regras interessantes. 
+\textbf{Cartas:} cada carta representa uma criatura, com arte própria e três atributos:
+\begin{itemize}
+    \item \textbf{ataque:} quanto dano a carta causa a outra carta ou ao jogador adversário;
+    \item \textbf{vida:} a resistência da criatura; quando chega a zero, a carta sai do campo;
+    \item \textbf{custo:} o ``sacrifício'' necessário para colocá-la em jogo; quanto mais forte a carta, maior o custo.
+\end{itemize}
+Esses atributos mantêm o jogo equilibrado e dão personalidade a cada carta, e podem ser ajustados no futuro.
 
-Com relação às ações do jogador, no seu turno ele poderá posicionar um número limitado de cartas. Ao final do turno, essas cartas de criatura atacam a posição no tabuleiro à sua frente, causando dano nas cartas inimigas ou diretamente nos pontos de vida do oponente, caso o campo esteja vazio.
+\textbf{Tabuleiro:} cada jogador tem um campo com um número fixo de espaços, e cada espaço comporta uma carta por vez. Novos espaços podem ser criados mais adiante para acomodar novas mecânicas.
 
-\subsubsection{Definição da temática}
-Como inicialmente toda carta será uma criatura, esse tema foi deixado em aberto para os designers. Assim, cada um poderá criar sua própria arte para as cartas, baseando-se em seus gostos pessoais e estilo de traço. Além disso, seria interessante para definir um "arquétipo" de baralho (como um baralho só de cartas de animais, outro apenas de heróis, etc.).
+\textbf{Turno:} o jogador pode colocar um número limitado de cartas por turno. Ao final do turno, cada criatura ataca a posição à sua frente: se houver uma carta inimiga, ela recebe o dano; se o espaço estiver vazio, o dano vai direto para os pontos de vida do oponente.
 
-\subsubsection{Escolha da engine/linguagem}
-Para a programação, a linguagem escolhida foi C usando a API Raylib. Essa biblioteca de código aberto traz ferramentas interessantes para o desenvolvimento de jogos em C, assim tornando possível focar na parte pura de programação sem a necessidade de mexer com interfaces complexas, como acontece em outras engines. 
+\subsubsection{Temática}
 
-Para as próximas metas, como definido, será compreender a ferramenta para iniciar o projeto. Enquanto isso, a modelagem do programa poderá ser iniciada, usando o conhecimento de engenharia de software para estruturar os próximos passos e guiar a programação do jogo, mantendo a organização.
+Como, por enquanto, todas as cartas são criaturas, o tema ficou em aberto para os designers, que poderiam criar as artes de acordo com seus gostos e estilos. Surgiu também a ideia de definir ``arquétipos'' de baralho, como um baralho só de animais e outro só de heróis.
+
+\subsubsection{Linguagem e biblioteca}
+
+A linguagem escolhida foi \textbf{C}, com a biblioteca \textbf{Raylib}. Por ser uma biblioteca simples e de código aberto, ela permite focar na programação em si, sem a interface complexa de uma \emph{engine} completa.
+
+\textbf{Próximos passos:} aprender a usar a Raylib e começar a modelagem do programa, aplicando conhecimentos de engenharia de software para estruturar o código e manter a organização.
